@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>啊、是被丟掉的KPC。好可憐⋯ 2團[all]_log</title>
+<style type="text/css">
+
+* { box-sizing: border-box; }
+body {
+	margin: 0 auto;
+	padding: 0;
+	font-size: 0.9rem;
+	color: #666;
+}
+header {
+	margin: 0;
+	background: #fff;
+	width: 100%;
+	position:fixed;
+	border-bottom: 1px solid #999;
+	padding: 6px 0;
+	color: #8A8A8A;
+}
+main { display: flex; margin: 0 auto; }
+#text { width: 1100px; margin: 50px auto 0; }
+footer { margin: 10px; height: 20px; font-size: 0.7rem;  text-align: right;}
+footer a { color: #aaa; text-decoration: none;}
+footer a:hover { color: #999 }
+
+h2 {
+	font-size: 0.9rem;
+	margin: 20px 0 8px 0;
+	border-left: 5px solid #000;
+	padding-left: 10px;
+}
+.nameList h2 { margin-top: 50px; }
+
+input[type=checkbox] {
+	transform: scale(1.3);
+	margin: 10px 8px 10px 3px;
+}
+dl {
+	display: flex;
+	flex-wrap: wrap;
+	border-bottom: 1px solid #e0e0e0;
+	margin: 0;
+}
+dt {
+	width: 18%;
+	padding: 0 10px 0 10px;
+	margin: 5px 0 5px 0;
+	font-size: 0.75rem;
+	text-align: right;
+	display: block;
+	border-right: dotted 1px #888;
+}
+dd {
+	width: 80%;
+	padding: 0 5px 0 10px;
+	margin: 5px 0 5px 0;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+.tab {
+	border-top: 1px solid #e0e0e0;
+	z-index: -1;
+	text-align: right;
+	margin-bottom: 0;
+	margin-top: 0;
+	padding-top: -1px;
+	position: relative;
+}
+.tab span {
+	display: inline-block;
+	border-bottom: 1px solid #e0e0e0;
+	border-left: 1px solid #e0e0e0;
+	background: #f0f0f0;
+	font-size: 0.75rem;
+	color: #666;
+	padding: 2px 6px 0 8px;
+	border-radius: 0 0 0 12px;
+	margin-top: -1px;
+}
+
+/*------------------------------
+ ハンバーガーメニュー        -*/
+
+header .hcenter {
+	max-width: 1200px;
+	display: flex;
+	margin: 0 10px;
+}
+header h1 {
+	order: 2;
+	margin: 5px 0 0 80px;
+	padding-top: 2px;
+	padding-left:10px;
+	border-left: 6px solid;
+	height: 18px;
+	line-height: 1;
+	font-size: 1.1rem;
+}
+.drawer-hidden { display: none; }
+.drawer { order: 1; }
+.drawer-open {
+	display: flex;
+	height: 28px;
+	width: 26px;
+	align-items: center;
+	position: relative;
+	z-index: 100;
+	cursor: pointer;
+	color: #8A8A8A;
+}
+.drawer-open .menusub {
+	padding-left: 32px;
+	padding-top: 2px;
+	font-size: 1rem;
+	font-weight: bold;
+}
+.drawer-open span.menubtn,
+.drawer-open span.menubtn:before,
+.drawer-open span.menubtn:after {
+	content: '';
+	display: block;
+	height: 3px;
+	width: 25px;
+	border-radius: 3px;
+	background: #8A8A8A;
+	transition: 0.5s;
+	position: absolute;
+	margin: 0 0 0 auto;
+	text-align: right;
+}
+
+/* アイコン */
+.drawer-open span.menubtn:before { bottom: 8px;}
+.drawer-open span.menubtn:after { top: 8px;}
+#drawer-check:checked ~ .drawer-open span.menubtn {
+	background: rgba(255, 255, 255, 0);
+}
+#drawer-check:checked ~ .drawer-open span.menubtn::before {
+	bottom: 0;
+	transform: rotate(45deg);
+}
+#drawer-check:checked ~ .drawer-open span.menubtn::after {
+	top: 0;
+	transform: rotate(-45deg);
+}
+
+/* 中身 */
+.drawer-content {
+	width: 280px;
+	height: 100%;
+	position: fixed;
+	top: 0;
+	left: -280px;
+	z-index: 99;
+	background: rgba(0,0,0,0.75);
+	transition: all .3s;
+	padding-left: 23px;
+	padding-top: 80px;
+	color: #fff;
+	overflow-y: auto;
+}
+#drawer-check:checked ~ .drawer-content {
+	left: 0;
+}
+.drawer-content ul { padding-left:0; }
+.drawer-content ul li { list-style:none; }
+
+
+/*------------------------------
+ 個別設定
+------------------------------*/
+.tc0 { background-color: rgb(255, 255, 255)}
+.tc1 { background-color: rgb(219, 231, 213)}
+.tc2 { background-color: rgb(223, 223, 223); margin-left: 10%; font-size: 0.8rem}
+.nc0 dt { color: rgb(136, 136, 136) }  /* KP 赤Seki */
+.nc1 dt { color: rgb(240, 218, 130) }  /* 伊卡洛斯·奧爾森 */
+.nc2 dt { color: rgb(201, 24, 63) }  /* 韋爾雷克・索爾維 */
+.nc3 dt { color: rgb(136, 136, 136) }  /* system */
+.nc4 dt { color: rgb(136, 136, 136) }  /*  */
+.nc5 dt { color: rgb(136, 136, 136) }  /* 店長 */
+.nc6 dt { color: rgb(136, 136, 136) }  /* 尼克·提亞克（群體姿態） */
+
+
+.C, .S, .SU, .SP { color: #2196F3; }
+.F, .FA { color: #F50057; }
+
+/*------------------------------
+ レスポンシブ
+------------------------------*/
+@media screen and (max-width:1100px) {
+	#list { display: none; }
+	#text { width: 90%; }
+}
+
+@media screen and (max-width:810px) {
+	body { font-size: 0.85rem; }
+	#list { display: none; }
+	#text { width: 100%; padding: 0 5px; }
+	header h1 { font-size: 1rem; margin-left: 10px; padding-left: 0; border-left: 0; padding-top: 4px; }
+	.drawer-open .menusub { display: none; }
+}
+
+</style>
+</head>
+<body>
+<header>
+	<div class="hcenter">
+		<h1>啊、是被丟掉的KPC。好可憐⋯ 2團[all]_log</h1>
+		<div class="drawer">
+			<input type="checkbox" id="drawer-check" class="drawer-hidden">
+			<label for="drawer-check" class="drawer-open">
+				<span class="menusub">MENU</span>
+				<span class="menubtn"></span>
+			</label>
+			<setction class="drawer-content">
+				<form autocomplete="off">
+					<div class="tabList">
+						<h2>タブ</h2>
+						<ul>
+							<li><label><input id=tc0 class="select_t" type="checkbox" checked>main</li></label>
+							<li><label><input id=tc1 class="select_t" type="checkbox" checked>info</li></label>
+							<li><label><input id=tc2 class="select_t" type="checkbox" checked>other</li></label>
+
+						</ul>
+					</div>
+					<div class="nameList">
+						<h2>発言者</h2>
+						<ul>
+							<li style ="color:rgb(136, 136, 136);"><label><input id="nc0" class="select_n" type="checkbox" checked>KP 赤Seki</li></label>
+							<li style ="color:rgb(240, 218, 130);"><label><input id="nc1" class="select_n" type="checkbox" checked>伊卡洛斯·奧爾森</li></label>
+							<li style ="color:rgb(201, 24, 63);"><label><input id="nc2" class="select_n" type="checkbox" checked>韋爾雷克・索爾維</li></label>
+							<li style ="color:rgb(136, 136, 136);"><label><input id="nc3" class="select_n" type="checkbox" checked>system</li></label>
+							<li style ="color:rgb(136, 136, 136);"><label><input id="nc4" class="select_n" type="checkbox" checked></li></label>
+							<li style ="color:rgb(136, 136, 136);"><label><input id="nc5" class="select_n" type="checkbox" checked>店長</li></label>
+							<li style ="color:rgb(136, 136, 136);"><label><input id="nc6" class="select_n" type="checkbox" checked>尼克·提亞克（群體姿態）</li></label>
+
+						</ul>
+					</div>
+				</form>
+			</section>
+		</div>
+	</div>
+</header>
+
+<main>
+<section id="text">
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>......</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>韋爾雷克近日獨自前往附近的城市出差。由於只是簡單的應酬，順利的話一週就可以解決，他因此讓你守在家裡，並在離家前交辦給你一些公事，讓你不至於閒著。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>今天早上，你為了處理剩下的工作而外出，目標是離家有點距離的區域，但對開車行動的你而言或許不成問題。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>車子緩緩抵達另一座城市，你下了車，步行經過一處堆放廢棄物的地方。明明也不是什麼值得引起注意的事，但你卻不知為何瞥向垃圾堆，並看見了那樣的風景。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>有一個人，從堆積如山的垃圾堆上「咚」的一聲滾了下來。<br>就像是被人丟棄一樣、與垃圾半融為了一體。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>而那頭鮮紅，正是你所熟知的顏色。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>伊卡洛斯流星大步地前往韋爾雷克在外出前跟他指定的目標地點，雖然當時裝做一副難過的模樣調侃著幾句「小毛頭現在翅膀硬了都只想支開哥哥自己出去玩——…」「我要被丟下了，好可憐——」之類的欠扁言論，但說實在他早已習慣這樣般單獨行動，就連踏出的步伐都帶著幾絲從容的餘裕。<br><br>想當然爾，那些話就只是在故意惹韋爾雷克生氣罷了。想到對方當時還真如他所料翻了一個特大的白眼，幾聲低笑便從他口中溜出。<br><br>該怎麼說，這種情況能說是想到誰誰就會出現嗎？</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>當此刻伊卡洛斯注意到那抹熟悉的紅滾落在垃圾堆中、一動也不動的時候，什麼目標什麼白眼都被他拋之腦後，更改方向的大動作讓沒有扣起的西裝衣襬飄揚，當回過神來的時候他已經來到那人的身邊。<br><br>臉上的笑容被少見混雜懼怕的焦急給取代，伊卡洛斯甚至忘記警惕周圍是否有其他埋伏的威脅，只顧扯過那人的肩膀，將其面部轉向自己以確認身分。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你扯過倒在地上的那個人，將他的臉轉正——他正是你所熟知的韋爾雷克。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>在晨曦的照耀下，韋爾雷克的肌膚如陶器般光滑。他靜靜地閉著眼睛，只穿著一件敞開的白色襯衫躺在地上，雙手則被麻繩束縛在背後，沒有穿鞋的腳踝上還殘留著被扯斷的繩索——這是如此強烈的光景。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「⋯⋯」</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「喂、韋爾。喂！」伊卡洛斯連忙隻手將這單薄的身子攬到身側，試圖以搖晃喚醒韋爾雷克，另一隻手則是按上頸部的脈搏，以確認生命跡象。<br><br>不是以那顯得輕浮的愛稱，而是一遍遍呼喚懷中人的名字，那水色的雙眸焦躁地觀察著對方的反應，同時從頭到腳快速地掃視了一遍，確認是否有受傷的地方。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>請《靈感》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="FA">CCB&lt;=65 &lt;靈感IDEA&gt; (1D100&lt;=65) ＞ 77 ＞ 失敗</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>在你確認到頸部的脈動之前，被你搖動身子的韋爾雷克 ，因為你的動作而有了動靜。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「⋯⋯」</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「⋯⋯？伊卡、洛斯⋯⋯」緩緩睜開暗紅色的雙眸，皺起的雙眉充滿警戒與不悅，卻在確認你的身份後明顯地鬆懈而下。<br><br>然而，他的表情很快又佈上戒備，視線快速地移向周遭的環境，同時也注意到雙手被限制了行動。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「嘖、⋯⋯該死，幫我解開。」</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「！」留意到懷中人有了動靜，死要面子的38歲男人連忙將顯露於表的急躁藏起，然而即便這樣他也掛不起笑容，只能不滿地撇著嘴巴。<br><br>「我沒聽說你出差是為了來這種地方睡覺。」嘴上講著不太重聽的風涼話，攬著對方肩膀的手卻沒有放開，他從懷中摸出了一把折疊刀，行雲流水地甩出刀刃，劃斷繩索，「發生了什麼事？誰敢搞你？」</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>待你動作的同時，他則負責留意周遭的環境，確認這只是正常不已的街道之後，才勉強斂下殺意，將注意力放回到身邊人上。<br><br>他收回恢復自由的雙手到面前，就這樣維持待在你懷裡的姿勢，逕自檢查起手腕有沒有留下明顯的傷痕。而在聽見你的提問時，他臉上的不悅顯然加深，隨後重重地嘆了一口氣，看似相當煩悶的樣子。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「我記得⋯⋯是晚上的時候，我剛跟他們吃完飯，就在外面多晃了幾下。結果回去飯店的路上，被什麼人從後面打了頭部，我就這樣昏過去了。」他撫摸著自己的皮膚，將殘留在上面的線頭拍開，並扣起明顯不合身的襯衫袖子。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「沒想到醒來後⋯⋯有個笑得很噁心的傢伙正在脫我的衣服，我對他怒吼了一聲，結果⋯⋯」講到這裡，他皺了皺眉頭，又小聲地嘖了聲舌，「總之，再醒來後就是這裡了。」</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>伊卡洛斯邊聽著說明，邊傾過身，順手切開了那細白腳踝上纏繞的繩索，「結果？」沒有打算讓韋爾雷克就這樣帶開話題的樣子，同時收起折疊刀，改掰過對方的頭好檢查後腦勺的狀況。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「問那麼多幹——」</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>就在韋爾雷克回應到一半時，你剛好伸手扯過他的頭，明明只是再平常不過的動作，你們兩人或許也早就習慣了這般直來直往。<br><br>但這次、</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>喀啦。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>似乎有什麼重物掉落的東西。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>眼前的這副光景，真的是現實會看見的嗎？</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>韋爾雷克的腦袋在你的面前「喀啦」一聲掉了下來，並且像球一樣在地面滾動著。<br><br>腦袋滾落的當事人正因為世界突然反轉了過來而感到驚訝，並瞪大了雙眼從下方仰望著你，而失去頭部的韋爾雷克的身體正困惑的僵在原地。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>韋爾雷克的腦袋掉了下來，目睹這一切的你。SANC（1/1d4+1）</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="SU">CCB&lt;=60 SAN (1D100&lt;=60) ＞ 48 ＞ 成功</dd></dl>
+	<dl class="tc0 nc3"><dt>system</dt><dd>[ 伊卡洛斯·奧爾森  ] SAN : 60 → 59</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>儘管頭掉了下來，韋爾雷克看起來還是非常平靜的樣子。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「…………」像是一時之間反應不過來，伊卡洛斯與在地頭顱面面相覷，過了幾秒才抓了抓後腦勺，有些嫌煩地將手中的軀體推到一旁垃圾堆上，好起身去撿球。<br><br>顏色也確實挺像的。邊這麼想著，他邊單手抓住那顆籃球，拿到與自己視線齊平的位置。方才即便態度不佳，但舉手投足間都能看出伊卡洛斯對韋爾雷克的擔憂，但此刻那水色的雙瞳中卻只剩下慍怒的冰冷。<br><br>「……你是什麼東西？」是人類的話哪可能頭會掉下來，因此他很快地做出了判斷，同時微調角度好看一下切面是否如自己所想，充滿了機械的插孔或配置。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>還沒意識到發生什麼事情，便見倒轉過來的你將某人的身體推了開來，接著走向自己。一百多公分的身高差，讓他產生要被踩碎的錯覺，而下一秒又像是坐自由落體一樣地高速升空，讓他幾乎快要吐出來了。<br><br>被這樣一弄，又直直面對著你明顯氣憤的表情，那對待外人的態度，使他就算只剩一顆頭能動，也依舊燃起了不容小覷的焰火。「⋯⋯啊？你瞎了嗎！才讓你放個幾天假，眼睛跟腦袋就都壞了是不是？」</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你觀察腦袋掉下來的地方，會發現頸部的切斷面完全不會是人類會有的樣子。仔細一看，皮膚的質感就像經過燒製的陶器般，這就是為什麼皮膚會有光澤的原因。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>而在你觸碰韋爾雷克掉下的腦袋時，會發現觸感就如陶器般冰冷，韋爾雷克的雙眼即使顯露出怒火，說到底卻也只是個做工十分精緻的人偶眼睛。<br><br>陶器質感、冰冷的體溫、人偶眼睛……得知這幾點的你，確信韋爾雷克已經變成了一個「有生命的人偶」。SANC（0/1d2）</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="SU">CCB&lt;=59 SAN (1D100&lt;=59) ＞ 47 ＞ 成功</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「這啥情況？」一切的導向都跟他想像的不一樣，這讓伊卡洛斯不禁難以理解的發出疑問，「現在看起來眼睛跟腦袋壞掉的是你吧？」變成陶器的部分、頭首分離的部分。<br><br>「這啥情況？」又再問了一次。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「我要是知道的話，還用得著你在這嗎？快把我放回去，別再亂晃了！」雖然見你冷靜了下來，但他卻絲毫沒有消退怒火，只見他相當不滿地在你手中抗議，並看向倒在垃圾堆上孤零零的身體。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>這真的是本人？多了幾次對話後這個疑問才終於回到他的腦中。無論是講話方式還是外表，甚至表情細節都與韋爾雷克相差無異，可信度固然上升了許多，但不明白的地方仍是不少。<br><br>這啥情況？<br><br>伊卡洛斯在心底又問了一次，同時雖帶韋爾雷克的頭往回走去，卻沒有馬上將對方接回身體上，而是捧著左端右詳。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「嗯——放回去嗎？怎麼辦呢——？該照做嗎……但這顆頭不太禮貌呢——」又在耍欠扁，總之試著捏捏看臉，看看是什麼手感。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>在你湊近韋爾雷克的身體，試著裝回他的頭顱時，你正好看見他的脖子上有著「西格瑪人偶」的烙印。<br><br>而韋爾雷克的臉頰，不管是看起來還是摸起來，都像是陶器一樣。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「伊卡洛斯，我看你是真的活膩了？」在他看見你那副事不關己的欠揍表情時，無形的火就像是被添了柴油，燒得更旺。雖然無法控制身體，但他奮力轉頭，用力咬下你放在他臉頰上的手，大力得就像是要把你的骨頭咬碎一樣。<br><br>沒嚐過疼痛的他，一向不知道什麼叫作輕重，尤其對眼前玩弄自己的男人而言，就更是如此了。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「呃、靠、痛痛痛、痛痛痛痛痛會斷會斷會斷我知道啦裝裝裝裝！」面對即將被截肢的手指，再怎麼囂張伊卡洛斯也還是得服軟，只是現階段他得先阻止手上這隻小野獸，於是又用抓籃球的方式試圖將對方拉開。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>韋爾雷克的確有把手指咬掉的打算，反正少了小拇指也礙不了什麼事。聽見伊卡洛斯的求饒實在是讓他的心情好轉不少，但對方把自己當成東西一樣對待，又輕易挑起他的不悅，起起落落的心情讓尖銳的犬齒經歷幾番掙扎，最後終於心不甘情不願地鬆了開來。<br><br>他邊用憤恨的眼神催促你趕緊行動，邊往你的手指看了一眼，似乎是想確認有沒有骨折。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「你是連心臟都是陶瓷作的吧……」甩甩手，伊卡洛斯的聲音滲著幾絲委屈，話中暗指著對方沒良心，但也只能乖乖地將那顆頭安裝回去。<br><br>「是說你只記得你跟……客戶去吃飯？」等等又生氣就不好了，總之邊裝邊轉移話題。「然後被不知道誰敲頭、醒來的時候被不知道哪來的變態扒光？然後？被做成現在這樣？」</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>韋爾雷克掉下的頭顱，被你輕鬆地嵌入頸部。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>當他湊近觀察自己的身體時，也剛好看見了那人偶一般的斷面，以及跟自己相當相似的軀體，卻顯露出突兀的光澤感。眼前的畫面實在是太不真實，雖然從自己的視野天旋地轉的那刻開始，他便不覺得自己是正常的人類，此時卻也沒有是陶瓷人偶的感覺。<br><br>當他恢復身體的控制權時，他首先活動起自己的五指，冷靜下來的情緒，使他也逐漸進入平時工作的模樣。「我醒來的時候，身體沒被綁成這副德性。而那個噁心的傢伙慌張得要命，我覺得他沒那個膽子襲擊路上的人，如果目的是要囚禁我，又何必把我扔在這裡。」</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「⋯⋯但如果有餘黨，就得剷除乾淨才行。」不能再發生一樣的事了。望著你的暗紅色在一瞬間多了一份沈重，他拍拍身上的塵土，試圖站起身子，同時也注意到自己的衣著相當的不得體。他因此蹙緊眉頭。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「聽起來就是個變態神經病王八蛋吧。」這話好像那裡聽過，「誰知道呢，說不定他就只是饞你的身子，不要你的魂，所以做個容器裝著丟出去之類的。」這話聽起來確實有一套邏輯，但伊卡洛斯也不過是隨口說說的，反正沒猜中沒差，有猜中就是賺到。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>看到韋爾雷克要起身，他很自然地上前搭把手，將對方拉起來，同時嗤笑了一聲回應著那紅瞳之中的暗沉。<br><br>「這是當然——不過原本那件事情延期就不能放我頭上囉，畢竟有臨時動議嘛。」也確實是時效較寬的任務，那之後再來也行啦。<br><br>這麼想著伊卡洛斯打開了手機，搜尋「西格瑪人偶」的字樣，「還有沒有其他情報？」</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>聽見伊卡洛斯的敘述，他揚起眉毛。雖然聽起來的確挺有道理，但自己作為當事人，實在是沒什麼心情搞猜謎。他只想把這麼做的共犯全都抓起來嚴刑拷打一遍⋯⋯最好還能吐出一點某位失蹤已久之人的線索。<br><br>「我記得的就是這些了。」他邊回答邊拍拍身子，發現自己除了這件襯衫之外別無他物，手機與隨身的物品不翼而飛。在扣好胸前的扣子之前，他下意識地往領口往下探，接著瞬間僵直在了原地。<br><br>「⋯⋯待會去幫我找件褲子。」他揉了揉眉心，接著湊過去一起看向你的手機。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你查詢了關於西格瑪人偶的事情。</dd></dl>
+	<p class="tc1 tab"><span>info</span></p>
+	<dl class="tc1 nc0"><dt>KP 赤Seki</dt><dd>【關於西格瑪人偶】<br>西格瑪人偶是一位男性人偶製作者「西格瑪」所製作的一系列人偶。有一部分是因受邪教歡迎而有人氣，一段時間突然停止製作，但在最近五年，作品又開始面世。</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>《圖書館》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="FA">CCB&lt;=40 &lt;圖書館使用&gt; (1D100&lt;=40) ＞ 60 ＞ 失敗</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>雖然關於他的資訊有些隱密，但你花了一些時間試著往下搜尋，並發現了更多情報。</dd></dl>
+	<p class="tc1 tab"><span>info</span></p>
+	<dl class="tc1 nc0"><dt>KP 赤Seki</dt><dd>【關於西格瑪人偶的追加情報】<br>1.西格瑪的妻子在五年前去世了，而在同個時期，西格瑪搬到了這個區域附近，但並沒有寫更詳細的地點。<br>2.近五年的西格瑪人偶變得很有魅力，作品逼真度完全不遜色於真正的人類，非常出色。<br>3.粉絲們說在國內唯一有展出販售的地方就是「古董店伊奧塔」。</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「找到啦，看來事情十有八九跟這個人有關吧。」手指隔著手套敲打著手機螢幕，發出咚咚聲響，同時伊卡洛斯注意到身旁人的動作，在將螢幕往對方那側斜傾一些後隨口提了句：「確實是挺精緻的。」<br><br>「怎麼樣，有那玩意兒嗎？」伊卡洛斯‧不怕死的男人。雖然略過了找褲子的指示沒有應允，但稍後應該還是會找個地方買好整套衣服給對方穿的。<br><br>畢竟做為索爾維家的繼承人，穿得這麼不體面趴趴造肯定不只是對自尊有害，在對外風評上也會受到不小的影響吧，什麼「索爾維繼承人有裸奔愛好！」之類的闢謠。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>韋爾雷克看起來相當不悅地瞪了你一眼，正要開口說話時，卻不自然地停頓而住。<br><br>他往自己的右手臂看去，你也能因此察覺出其中的不對勁吧——那隻手就像是失去了生命一樣，無力地垂在韋爾雷克的身側，就像一個真正的人偶該有的樣子。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>注意到情況的伊卡洛斯直接伸手抓起那隻手臂，簡單地確認著狀況，「哈啊……這是有時間限制的意思吧。」或許是擔心陶瓷碰撞會碎掉，他放下的時候還稍微緩了下才鬆手，同時轉而確認手機，搜尋著「古董店伊奧塔」的地址。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你很快查詢到古董店的地址，隱蔽於繁華街道的盡頭，某棟大樓的半地下室中。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>要過去的話我就直接帶去～</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>會需要用到車嗎還是走路過去</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>應該開車比較好 畢竟韋爾穿這樣</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>OK，那我rp去快速幫他搞一套衣服是可以ㄉㄇ（還是沒有時間</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>應該沒有時間</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>Ｋ</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「總之事不宜遲，我們先等確實換好身體之後再來找衣服穿吧。」確認好地址後伊卡洛斯褪下身上的外套，直接扔著蓋到韋爾雷克的頭上。雖然沒時間找衣服了，但多少能顧及到一些面子吧。<br><br>「好啦，第一站就是逛逛古董店了吧。小毛頭可要牽好哥哥不要走散囉——」說著，他的掌心小心翼翼包覆在對方的手腕，接著轉身回車上走去。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>韋爾雷克雖然不滿，但眼下也沒有其他更好的方法了。他用還能活動的那隻手，把擋住視野的外套喬到一旁，在陰影的遮蔽下瞪視著把自己當成小孩子一樣的男人，開口回應道，「⋯⋯我還能走，別拉著。」<br><br>自己的皮膚在光照下映射著不自然的光澤，他此時也才發現，原本嫌惡陽光的膚肉經過這麼長日照，卻沒有如往常出現紅疹。算是不幸中的大幸了吧。<br><br>「也得聯絡家裡一趟⋯⋯我來說吧，你專心開車。」</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>我轉場囉？</dd></dl>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>ｋ</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你們乘車前往目的地。<br><br>在這個區域的繁華街盡頭，古董店就靜靜地開在商居混用大樓的半地下室中，只要一不留神就很容易錯過。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>下了樓梯、打開掛有「OPEN」牌子的門，店內有許多裝飾用的卡通人物擺設、園藝用的舊裝飾等，再往前走會看見陳列二手書、餐具、懷舊玩具等物品的櫃子。<br><br>另外，在店內最裡頭的架子上展示著許多擬真人偶，從手掌大小到兒童大小都有，種類繁多且表情相當逼真，非常壯觀。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>而似乎是店長的人坐在收銀台旁，看見你便微微抬起頭。</dd></dl>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>「歡迎光臨。」</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>店長或許一抬頭就可以注意到進來的人看起來就不是善類吧，不過通常這種人不是對店裡有害，要不就是會帶來一大筆財富。誰能肯定惡人是以哪種身分入店的呢，說不定他只是想給家裡的老長輩帶點伴手禮罷了。<br><br>「嗨店長，我稍微有點趕時間呢。」而伊卡洛斯表露出的態度也是以此為掩護，他跨出大步，邊掃是周遭的同時邊筆直地朝櫃台前進，直到站到台前後才轉將視線移到店長身上，「我想找陶瓷人偶，越真越好的那種。」<br><br>「或是有沒有客製化可以引薦之類的？當然，做為引薦的中間人也不會虧待你的哦。」</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>隨你入店的韋爾雷克將身後的店門鎖上。方才在車上時，已經將你的外套改綁在腰側，頭髮也在有限的時間、以及有限的活動力內盡可能地打理妥當。<br><br>他自然地將交涉的工作交給了你，自己則待在身後，四處探查著店裡的擺設。</dd></dl>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>店長因為你的話語思考了一下，隨後笑咪咪地站起身來，「啊——要說店裡還有貨的⋯⋯您看這一個系列如何呢？這個是我們一直賣得不錯的產品，也相當像真人呢。」</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>他起身走到架子前，拿了一個穿著洋裝的陶瓷娃娃展示給你，並開始介紹起這個娃娃的來歷⋯⋯但顯然完全不是你們的目標。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>一看店長拿起了毫不相干的人偶，伊卡洛斯毫不避諱的表現出沒興趣的模樣。<br><br>「啊——沒有，我要像西格瑪做的那種。」他毫不留情地打斷了對方的介紹，鬼才有時間在這邊聽你閒話家常，「不如果我有想請他幫忙的事呢。」把他珍視的東西還來之類的，然後以血償債、之類的。<br><br>「我聽說他的人偶只有你們這邊有展出販售吧，這樣身為店長的你肯定是認識他的囉。幫我引薦一下吧？嗯？」看起來就是個奧客，有頭有勢的那種。</dd></dl>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>「抱歉啊，但是『西格瑪人偶』現在已經不接受預約了，就連原本預約到的人也得等上兩年左右呢⋯⋯如果您對我手上這個沒有興趣的話，架上這一個系列也不錯呢⋯⋯」</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>或許早就料到了你會這麼說吧，他看起來有些不好意思地向你道歉，並熟練地向你推銷起另一個擬真人偶。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>啊抱歉等我一下</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>豪</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>ok可以RP</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>我去個廁所</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>ㄅ</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>回</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「……說了我沒興趣了吧。」沒有要顧慮什麼生意人的辛勞之類的，伊卡洛斯又一次毫不留情地打斷了店長介紹，這次連笑笑的表情都不打算掛了。<br><br>不再把視線停留在對方身上，他逕自地拿起幾個陶瓷人偶，查看起上面是否有西格瑪的署名，與此同時仍是持續進行著交涉：「不然你就跟他說我撿到他遺失的東西好了，讓我直接跟他聯繫。」</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>歡！</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>「我也只是個幫忙賣人偶的中間人罷了，而且他是很難聯繫到的人啊⋯⋯」</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>店長看起來相當困擾，並將視線放到了你身後的韋爾雷克身上，似乎是想藉此尋求幫助⋯⋯</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>這時，店長突然發出慌亂又驚恐的悲鳴並將店內的商品撞得東倒西歪，看起來似乎是想要逃跑，但店裡的空間過於狹窄，使他無法順利離開。</dd></dl>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>「咿、咿咿咿咿咿！為什麼人偶在動啊！為什麼啊！」</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>幹</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>受到驚嚇的店長哭著蹲坐在地上，看起來嚇得不輕。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>媽ㄉ超好笑</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「⋯⋯？」韋爾雷克顯然也對於店長的反應相當困惑，眨了眨眼睛，隨即很快又擺回了原先平淡、卻又隱藏一絲怒意的表情。<br><br>這傢伙怎麼看都不像是同黨的樣子。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>店長QQ</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「啊——」看對方這反應也了然了店長跟這事的牽連不大的樣子了，事情的進展並不大讓他有些煩躁，明明沒什麼時間了……多看了韋爾雷克確認對方應該只有單臂無法動彈，他便手插著口袋，跨步往店長的方向靠近。<br><br>「就說他弄丟東西了吧。」彎下腰，他對著地上瑟瑟發抖的人耳語，語氣間添上不少沉重的不悅，「總之他跟你這邊肯定是有聯繫的吧？就算不是本人，窗口也好，一切能聯繫到他的方式，給我。」</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>當你靠近店長時，能聽到他邊發抖邊喃喃自語著。</dd></dl>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>「不、不對⋯⋯人偶怎麼可能會動⋯⋯難、我這難道是參與了人口販賣嗎！？」</dd></dl>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>「我、我知道了！你想要知道什麼事情我都回答你，拜託你不要把這件事情告訴警察！」他趴在地上大力地點頭，向你們請求道，接著迅速抬起頭來坦承自己所知道的資訊。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>草他自己腦袋轉過去</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>「西、西格瑪・耶塔住在郊外山上的大宅邸中，似乎將那裡作為工作室和住宅⋯⋯那邊滿偏遠的，雖然開車或搭乘公車可以到，但中途應該就沒路上去了，或許得徒步穿越森林中的小路⋯⋯」</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>很會腦補</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>也ㄏlcl3</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>hl4su3a8 ji32k7ru04q06</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>？</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>(tj/65/3u vu84</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>沒我的鍵盤剛剛怪怪的重整好ㄌ</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>笑死</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>也好，幫大忙ㄌ（</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「……」</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>伊卡洛斯的臉上再度掛起了笑容，一如既往地帶著吊兒啷噹的壞心思。<br><br>「……哼嗯，人口販賣啊，我會記住的。」哎呀，雖然拿到了要的情報了，不過把柄多一點也沒什麼壞處吧。多了個可以利用的人，有賺有賺。<br><br>「總之謝謝你啦，我會盡可能幫你保密的。盡可能、呢。」他蹲下身，手澎澎地拍在對方頭上，又用指腹像輕搔一樣抓了抓，看似安撫、但也滲著拿捏的意味在，秘密洩漏給這個人知道真的是完蛋，「所以如果有其他需要幫忙就再拜託了哦，店長呦。」</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>重新站起身，他與韋爾雷克對上目光，便笑著晃晃手中的手機，「得到地址了。上車吧，下一站。」確認導航準備出發。</dd></dl>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>好不容易停止顫抖的店長，怯怯地望向你的臉，瞬間感到一股惡寒。<br><br>「好、好的⋯⋯」他哆嗦了下，並跟著你勾起哭笑不得的扭曲笑容，感覺下一秒似乎又要哭出來了。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「等等。」</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>在你回到韋爾雷克身側時，他叫住了你，並往前跨步，居高瞪視那個坐起身子的男人。店長見狀很快又趴回了地上。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「你販賣『西格爾人偶』已經多久了？這之中有沒有長得很像我的人偶？」</dd></dl>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>「啊、那個⋯⋯大、大概也快十年了吧，沒有印象有像您一樣的人偶⋯⋯」</dd></dl>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>「西格瑪人偶是他一時興起製作出來的，所以即使預約了，也不見得能得到中意的人偶⋯⋯不過，它開始受到歡迎也是差不多這五年的事，最近的西格瑪人偶做工特別好，皮膚色澤就像被注入生命一樣，所以非常受那方面的客人喜愛⋯⋯」</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>哪方面</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>陶瓷耶</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>（聳肩）</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>0_0</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>O.o</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>韋爾雷克好好看(好</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>？</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>？</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>那方面？陶瓷人偶？伊卡洛斯霎時露出有些嫌棄的表情，不過不久前自己也曾誤認現在的韋爾雷克是人肉之軀，這樣想想單純看視覺效果的話確實挺不錯的。<br><br>現在看起來也沒什麼值得注意的了，店長連人偶會動的事情都不知道，合理判斷是沒有其他有用的情報。<br><br>更何況現在還得跟時間賽跑，他又多看了韋爾雷克一眼，確認對方還有沒有要確認的事情。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「⋯⋯那個買下我的傢伙是誰？」想到自己被當成物品一樣，首先被擊暈、再來被送到陌生又噁心的男人家裡，他回看了一眼你，臉上的眉頭又蹙得更緊了。</dd></dl>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>「是、是某個知名企業的董事長。他是經常買店內人偶的常客，在一年多前就預約想買您這類外型的人偶，前幾天好不容易進貨了，因此昨天連絡那位客人後賣出了⋯⋯」或許是受到剛剛的威脅影響，他直接供出了當事人的身份。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「⋯⋯皮給我繃緊點。走了。」</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>對人落下最後一句話，韋爾雷克轉身打算往外離去。此時趴在地上的人才總算抬起頭來。</dd></dl>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>見你們真的打算前往山上，他又戰戰兢兢地詢問，「你、你們真的要去那座山上嗎？」</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>他的臉色慘白，似乎對接下來的事情有些難以啟齒，過了好一會才開始講起宅邸所在的山和森林的故事。</dd></dl>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>「聽說、最近有去那座山上郊遊的人們，幾乎都下落不明。」<br><br>「似乎是因為山上有熊的關係，但住在這裡的其他人都覺得不是如此。」<br><br>「⋯⋯自古以來，那座山的森林中，有一種可怕的怪物『食人木』。如果你們真的要去的話，小心一點比較好。」</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>蛤原來有人買你，幹</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>名字記住了</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>靠腰原來他是認出韋爾雷克是他的商品所以才這麼驚嚇ㄉ嗎</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>ＫＩＬＬ</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>對ㄚ 所以他前面才震驚人偶怎麼可能會動</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>我還在想說哇…不愧是經營多年賣人偶的古董店，一看就看出了韋爾雷克是人偶，專業的</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>幹</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>我也是自己腦補的一員ㄌ</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>超好笑</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>（扯著店長）把我的敬佩還來！！！</dd></dl>
+	<dl class="tc2 nc5"><dt>店長</dt><dd>咿咿咿咿咿咿咿</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>草</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>幹食人木（抓頭）</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>👀</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>這邊沒有要Ｒ的話我可以讓韋爾帶過</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>我應該會Ｒ一下，不過等我一下我媽跟我講話所以卡卡ㄉ打</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>okk</dd></dl>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>我媽要現在出門吃飯-.-我先出門，等等手機打好先回覆</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>k</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>啊——好像懂了些什麼，所以是那傢伙把他的珍寶買下來，之後發現這小子太兇了用不了，然後丟掉？伊卡洛斯低吟吟的笑著，從眼中卻看不到任何的笑意。<br><br>要說有奇怪癖好的人他也是認識不少，所謂以牙還牙也不過是日常罷了。<br><br>「那麼之後就要拜託你囉——」在準備隨著韋爾雷克離去前，他向地上的人說道。事情解決之後他肯定會再來找這名店長的吧，作為把韋爾雷克賣掉的代價，看來未來是逃不開索爾維的魔掌了。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>只是伊卡洛斯也沒想到居然還有其他事情。他的腳步一滯，換做是過去肯定會發出嗤笑的鼻息吧，但在經歷了之前那莫名其妙的事情之後他只能撇撇嘴，將這些情報納入風險考量中。<br><br>「運送這傢伙的時候是他來還是你去？」拇指對往韋爾雷克的方向，他問道：「既然你們有商品的往來，那就一定有平安經過的方式吧」交出來ㄛ。</dd></dl>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>「自從西格瑪搬到那座山上後，就一直都是他親自把商品送過來的⋯⋯我不敢靠近啊⋯⋯」</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>我想摸他手機可以嗎（幹嘛<br>大概就是預設可能放在口袋比較顯眼的位子吧，純ｒｐ用，不會看資料，會還他（？</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>．</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>可，應該是放在桌上</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「那就問他囉。」回過頭，皮鞋鞋跟在古舊的木頭地板上發出喀喀聲響，伊卡洛斯順手撈過了桌上明顯主人是誰的手機，又捻了一張自己的名片，彎下腰一同放到對方手上。<br><br>「就說你有朋友在研究食人木、或是姪子在做食人木的論文啥的都行吧。」他彎著嘴角，笑容間卻充滿了威脅，「不過我們要拜訪的事就麻煩你保密啦，畢竟這是驚喜嘛。」<br><br>「拜託你啦，千萬要慎選合作的對象哦。」直回身子，他又向對方問候一聲後才轉身要離開。<br><br>老實說他也沒有很相信這怯弱的店長可以問出什麼來，不過還是留個可能性吧。邊這麼想著，他邊也滑開自己的手機，搜尋食人木相關的資訊。</dd></dl>
+	<dl class="tc0 nc5"><dt>店長</dt><dd>「可是、我是說，好、好的⋯⋯」狂冒冷汗的店長，恭敬地接過你遞給他的手機和名片，接著大力點頭。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>抱歉ㄌ店長（…</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你們轉身準備踏出店門，較靠近門的韋爾雷克準備伸出手，解開自己入內時上的門鎖⋯⋯本該是如此的。<br><br>但韋爾雷克卻只是莫名地看著門，雙手毫無動靜。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>幹幹幹</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>幹幹幹幹幹</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>當你上前想確認韋爾雷克的狀況時，會發現他的表情染上了驚訝以及困惑，在與你對視的那一瞬間，被急躁的情緒取而代之。而他的雙手，如同陶器一樣，動也不動的。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「⋯⋯」</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>難道會就這樣變成沒有辦法動的人偶了嗎？</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>在一連串的事件和韋爾雷克身上的異變之後，你們不自覺浮現出這樣的想法，並感受到韋爾雷克真的會變成人偶的真實感。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>此時，你與韋爾雷克都升起了不好的預感。<br>如果再繼續這樣下去的話……必須想點辦法才行。（SANC  0/1d2）</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>CCB&lt;=59 SAN (1D100&lt;=59) ＞ 4 ＞ 決定性的成功/特殊</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>？</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd class="FA">CCB&lt;=53 SAN (1D100&lt;=53) ＞ 84 ＞ 失敗</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>1d2 (1D2) ＞ 1</dd></dl>
+	<dl class="tc0 nc3"><dt>system</dt><dd>[ 韋爾雷克・索爾維 ] SAN : 53 → 52</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>笑死 幫你保留</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「啊、我們小毛頭真是愛撒嬌呢。」伊卡洛斯可以說是立即理解了這個狀況，他側過身，隻手繞過韋爾雷克前去打開門鎖，另一隻手則是緊緊地固住對方的肩膀，將人攬到自己身側。<br><br>「好——啦。我們走吧。」場開門後水藍的眸子又落在對方身上，伊卡洛斯掛起一如既往的調侃笑容，這樣的話韋爾雷克就會生氣吧，會生氣就好、注視著他，然後只想著生氣就好。<br><br>要說的話伊卡洛斯同樣也會畏懼那可能迎接的未來，但此時他十分明白比起蜷縮著瑟瑟發抖，還不如盡快將犯人抓出來，好防止那個未來的來到。<br><br>要盡快、得盡快……</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「嘖、」他不悅地嘖了聲舌，但並不是針對伊卡洛斯那令人惱火的話語，而是懊惱自己怎麼又落入他人的掌心之中。如果是多年前的殘黨，這次繞了這麼大一個圈子，目的到底是什麼？不管如何，這次一定都要剷除乾淨才行。<br><br>這不只是為了自己，而是為了他的家、他的家人。他轉過頭，那雙暗暗燒灼的紅眸也因此納入湛藍。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>他輕啟還能動的雙唇，如同往常低穩的嗓音，似乎比起平時向你交代公事時，還要更加沈穩與溫和。他朝你說道：「⋯⋯既然家裡已經知道了，馬爾欽現在已經在路上了吧。看那店長的樣子，他們查過來不用多久的。」</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>自設馬爾欽也是家族成員之一，是以前就比較親近舅跟媽那派的</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>＆這邊ＯＫ的話我可以轉場到山上</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>ＯＫＫ我簡短應個一句</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「那其他部分就交給他啦，店長手中也有我的名片，或許多少能明白些什麼吧。」邊回應著，伊卡洛斯邊把人帶回車上，在開車的同時繼續搜尋著食人木的資料，超級違駕。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>幹 小心開車欸</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>不要沒到山上就掰了</dd></dl>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>行啦，我誰！</dd></dl>
+	<dl class="tc2 nc2"><dt>韋爾雷克・索爾維</dt><dd>oO()</dd></dl>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>^^</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>一個急轉彎</dd></dl>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>幹（加裝護墊</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>哎呀黃燈（踩油門</dd></dl>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>（買泡泡紙）</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>幹</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>原來是送貨員</dd></dl>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>時尚哦</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>幹</dd></dl>
+	<dl class="tc2 nc2"><dt>韋爾雷克・索爾維</dt><dd>oO(為什麼是拳頭先不能動)</dd></dl>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>^^</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>如果你查詢有關食人木的資料，查到的資訊就跟店長所說的差不多。<br><br>據聞那座山的森林，自古便棲息著名為『食人木』的怪物，消失的人們似乎都被樹木吃掉了。如果想活命，最好的應對方法就是不要靠近這座山，但你們別無選擇。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>離開古董店前往山上的話，大概在傍晚時可以到達郊外。<br><br>如果開車上山，會看見標有指引的岔道，但因為汽車無法前行，接下來的路都必須徒步行走。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>好不妙ㄉ預感</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>只聽著蟬鳴好不安</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>在你們下車時，伊卡洛斯的手機也響起了通知音。如果拿出來確認，會發現是一組陌生號碼傳來的簡訊，上面寫著：「奧爾森先生，我很抱歉，但我實在是聯絡不到西格瑪，請你們務必小心。」<br><br>連自己的稱謂都忘了加，看來發送訊息的時候相當匆忙吧。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>：）</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>幹這麼好，他還真的傳訊息給我ㄌ</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>謝謝店長</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>好乖哦(摸一把</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>這邊可以簡單RP</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>他真的很挫（O</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「真是住在了一個麻煩的地方。」看了看手機上的訊息，伊卡洛斯不禁嘴碎幾句才將手機收起。<br><br>抬頭查看著接下來的山路，如果單純是路面崎嶇的話他說不定還真會用汽車輾過去，只可惜四周的樹木叢生，真硬開或許會直接撞樹也說不定。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「好啦，接下來就是快樂的爬山郊遊了呢，為了不讓小毛頭走散了所以要牽牽手哦。」說著，他逕自抓著韋爾雷克的手就往上走，一放面其實也是擔心對方會跌倒，還沒有手可以支撐輔助。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「我發誓，伊卡洛斯。等我恢復後的第一件事就是把你帶去精神病院。」即使變成人偶，也依舊不阻他靈活地翻了個大白眼。接著被迫被你牽著走。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>等下</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>我要截圖</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>等下</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>幹</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>好</dd></dl>
+	<dl class="tc2 nc2"><dt>韋爾雷克・索爾維</dt><dd>oO()</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>好了，謝謝</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>紀念韋爾雷克在這本的第一個大白眼</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>笑死wwww那我往下帶囉</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>好</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你們走往岔道，即使現在是傍晚，眼前這片黑暗的森林也如夜晚般映入你們的視野。嘩啦啦穿越著森林的風暖洋洋的。<br><br>但總感覺，好像被這座深邃的森林緊緊盯注視著，彷彿每棵樹上都長著眼睛，無法忽視這股不協調感。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>伊卡洛斯，請骰《resb(13-10)》POW對抗</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>?????</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="FA">resb(13-10) (1d100&lt;=65) ＞ 92 ＞ 失敗</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>??????????</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>你他媽的怎麼反而這裡</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>幹</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>（抓頭</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>ㄚㄚㄚ你不要這個反應我很挫!!!</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>那股被什麼盯著的感覺愈加強烈，身經百戰的你十分清楚，這是獵物被盯上的感覺。你的意志努力地抵抗這種不快感，然而，動靜隨即從你的手中傳出。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd class="FA">CCB&lt;=50-40 &lt;拳/鬥毆-40&gt; (1D100&lt;=10) ＞ 71 ＞ 失敗</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>???????????????????????????????????????</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>幹三小</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>韋爾雷克的手在你的掌心掙扎，雙眼無神，就像是被什麼控制一般，被奪走了心智。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「怎麼、喂！」什麼情況，伊卡洛斯像是在喝止一般微微一扯掌心裡的手，雙眸確認著韋爾雷克此刻的狀況，不禁叨唸著：「所以還真的要手牽手，不然你就會跑走了是吧，我還真是英明。」語氣間多少滲雜著譏諷，他可不想真看到這種場面。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>在你叫喚韋爾雷克的瞬間，你察覺他的手立刻變得無力，雙眼則恢復了靈魂，儘管那說到底還是陶瓷般的人偶眼睛。而那令人感到違和的注視也隨即消失了。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「⋯⋯什麼？」回過神來的韋爾雷克，有些困惑地對你眨了眨眼，顯然不清楚發生了什麼事。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>叫了可以恢復理智啊，真是幸好。<br><br>「你剛剛像個小屁孩一樣掙扎著手想衝進森林裡玩。」十有八九是造謠，「怎麼樣？剛剛有看到、或是感受到些什麼嗎？」邊詢問著，他邊繼續往上頭前進，同時警戒著周遭的情況。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「⋯⋯啊？說什麼瘋話⋯⋯但這裡怪詭異倒是真的，快離開這裡。」似乎完全沒有剛剛那段被控制的記憶，他的語氣聽來困惑又不悅，雙腿則默默加快了步伐，想離開森林的區域。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>．</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你們沿著道路繼續往前走就能看見宅邸，這是一座爬滿藤蔓的古舊宅邸。<br>這裡也許有人住，但周遭的氣氛相當詭異。從外頭能隱約看見二樓的房間內有依稀的燈光。<br><br>若向正門走去，能發現大門是沒有鎖的，即使按了門旁的對講機也沒有人來應答。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>《偵查》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="SU">CCB&lt;=60 &lt;偵查&gt; (1D100&lt;=60) ＞ 56 ＞ 成功</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>CCB&lt;=60 &lt;偵查&gt; (1D100&lt;=60) ＞ 99 ＞ 致命性失敗</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>幹</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>幹，哥們</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>我不骰了</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>不是，哥們</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>．．．．．．</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>你今天沒成功過耶（…</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>紅紅ㄉ......</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>不愧是索爾維……</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>韋爾摔了不好吧，還是傷伊卡洛斯身上……（好擔心</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>（不要碎掉哦哥們我會碎掉）</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>啊，草地土地應該不易碎（呼</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>伊卡洛斯可以看見二樓亮著燈的房間，窗邊好像有桌子，似乎有個趴在那邊的人影。<br><br>而在你瞇起眼睛查看時，聽見旁邊傳來一聲「咚」的聲音，你手中的重量也瞬間加深。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>若轉過頭查看，會發現韋爾雷克的頭又掉在了地上，失去頭部的身體則變得無力，此刻只能依靠你的手，才勉強站著。慶幸底下是柔軟的草地，頭似乎沒有損壞。<br><br>《靈感》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="FA">CCB&lt;=65 &lt;靈感IDEA&gt; (1D100&lt;=65) ＞ 70 ＞ 失敗</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>草你媽</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>好你可以繼續RP了（幹</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>😫</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「啊——小毛頭，要乖哦。現在可沒有時間玩你丟我撿。」這人講話真的好機車。又一次攬住韋爾雷克的脆弱的身體，伊卡洛斯撿起地上的頭顱給人重新裝上。<br><br>「然後我看到樓上是有人的。趴在桌上，倒是不太確定是死是活。」職業習慣讓他顧慮到了睡著以外的可能性，他邊喬對方的腦袋邊報告道。<br><br>「等等直接闖進去吧。」</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「一開始還不是你把我的頭弄掉的，你還真敢說啊？」剛剛只是低頭看個地面，就又體驗了一次自由落體。這顆頭蹙緊眉頭強忍著暈眩感，嘴巴倒是不饒人地埋怨著，並要你這次裝得好一點。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「啊啊，我本來就沒打算打招呼。」重新站直了身體後，他同意道。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>我直接帶進去嗎？</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>好</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你們照著計畫進入屋內，裡頭的光線十分昏暗，走廊給人的感覺涼颼颼的。宅邸的設計是圍繞中庭所建造，可見內部空間十分寬敞。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>日落時分的夕陽照了進來，空氣中瀰漫一股難以言喻的淒涼感，走廊上一盞燈光也沒有，逢魔時分特有的詭異感吞噬了整座宅邸。<br><br>《可以搜尋一樓與二樓》</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>我去個廁所</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>Ｋ</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>回</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>或許在韋爾雷克埋怨的時候又會多回幾句嘴吧。<br><br>「真是空曠到讓人有些詭異的程度了，藝術家是不是都這樣怪里怪氣的？」嘴賤幾句地圖砲，進入宅邸後他沒有任何猶豫，目標明確地往二樓的那個房間前進。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你們來到二樓，並在空房間之中找到了類似寢室的地方。<br>房間的擺設十分簡單，只有床和書桌。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>請《偵查》</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>骰之前</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>很突然ㄉ想到了趴在那邊的該不會是人偶（媽呀我被騙ㄌ希望不會被埋伏</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="FA">CCB&lt;=60 &lt;偵查&gt; (1D100&lt;=60) ＞ 87 ＞ 失敗</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>👀</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>伊卡洛斯你他媽</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>🙄</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>我確認一下洛斯都會一直牽著韋爾嗎？</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>會！</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>好</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你花了一些時間搜索房間，注意到書桌的抽屜微微敞開，裡頭夾著一本十分厚重的筆記本。<br>打開一看，內容似乎是日記。</dd></dl>
+	<p class="tc1 tab"><span>info</span></p>
+	<dl class="tc1 nc0"><dt>KP 赤Seki</dt><dd>【日記】<br>妻子在五年前因病去世了。失去總是支持我創作並給我力量的她，這份悲痛是無法癒合的。<br>正在哭泣的我，似乎聽見了森林的低語。<br>庭院中央那棵大樹對我說，他願意助我一臂之力。聽說他們的願望就是自身的「成熟」，如果實現的話，他們就會返還給我妻子的靈魂。<br>如果要使他們達到「成熟」，就必須獻上乾枯的人類肉體。<br>我必須得到妻子的靈魂，我得趕緊想想辦法。<br><br>⋯⋯<br><br>這個房子的前主人似乎有很特殊的興趣，收藏了許多不可思議的書籍。我發現了一個能將靈魂抽取出來的「靈魂束縛」的方法，原來如此，配合我的技術，將靈魂封住是一件很容易的事情。<br>等待他們「成熟」的這五年之間，我會繼續製作人偶。這一切都是為了我和妻子的幸福生活。</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>而在你查看日記的這段期間，你身旁的人影突然一個踉蹌，原先跟你差不多高的身軀瞬間就在你的眼下。<br><br>若轉頭查看，會發現韋爾雷克的一條腿無法動彈，變得更像人偶了。那原先緊蹙的眉頭已然鬆開，情緒表現逐漸消失、就像是一個人體模型在自己身旁走著，讓人感到毛骨悚然。（SANC 1/1d4）《韋爾雷克DEX減半》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="SU">CCB&lt;=59 SAN (1D100&lt;=59) ＞ 15 ＞ 成功</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>（抓頭）</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc3"><dt>system</dt><dd>[ 伊卡洛斯·奧爾森 ] SAN : 59 → 58</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>穩重！</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>男人，你可以，前面那邊藍色嗎（指指點點</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>...</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>…</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「人不在這裡……跑掉了嗎？」不排除躲起來的可能性，伊卡洛斯嘖了聲舌，將警覺拉到最高，確認著周遭有可能藏人的地方，同時注意到那半敞的抽屜。<br><br>將日記攤開來查看，他不忘讓韋爾雷克也一同確認，也因此在對方踉蹌的同時他能夠當即反應過來，一把攬過韋爾雷克的腰，免得對方摔壞了身子。<br><br>……時間不多了，他凝視著那令他不習慣的神情，當即意識到了這點。然而日記上的內容卻顯示著若找不到房主就只能翻看這座宅邸的資料來找生路了。<br><br>嘖，誰有那個美國時間啊。<br><br>「喂，還能講話嗎？要不要我先把你藏在哪裡等我啊？」</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「不，我怎麼可能在這裡待著。」即使臉部表情變得微弱，韋爾雷克的話語仍展現出那出了名的固執與不甘。但不論使出多大的力氣，自己的腿依舊動也不動。連行走都做不到了，更何況是要保護重要之人。<br><br>「⋯⋯該死，走廊盡頭還有其他房間，你快去。我待會跟上。」</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>咪</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>我、你</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>我害怕</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「你沒有要乖乖待好的話我才不放你一個人呢，到時候變失蹤兒童。」這麼說著，伊卡洛斯乾脆直接扛起身旁的人，如果沒有要藏好還真的不如直接打包帶走。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「好、了！不允許反駁——我們走吧。」到了現在這個角度，韋爾雷克或許可以更清楚的看到雖然伊卡洛斯試圖掛起笑容，但微微皺起的眉心以及額間的冷汗或多或少都顯示了他此刻的焦急吧。<br><br>就這樣他扛著韋爾雷克去察看二樓的其他房間。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>可以《靈感》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="SU">CCB&lt;=65 &lt;靈感IDEA&gt; (1D100&lt;=65) ＞ 57 ＞ 成功</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>終於</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>ㄡ！</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>男人！你終於！！！</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>讚讚</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>看起來跟韋爾雷克有關，都是我在摸他的時候靈ㄉ</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>見到你不再從容的表情，韋爾雷克嘖了一聲舌，在他還能活動的範圍內傾洩出他的不甘。<br><br>而你此刻注意到了，韋爾雷克抱起來非常輕，簡直就是小孩子的體重。你輕而易舉地扛著他走，並來到了走廊盡頭的房間，這裡似乎是一間書房。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>走進書房，兩側牆邊各擺著一排書架，窗邊擺放著一個書桌。桌上放有一盞燈，溫柔的燈光照在趴於桌上的那名男性。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>原來如此</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>韋爾是一種大樂透店門口的財神爺</dd></dl>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>？</dd></dl>
+	<dl class="tc2 nc2"><dt>韋爾雷克・索爾維</dt><dd>？</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>（想到充氣氣球會招手ㄉ那種</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>你剛好紅紅ㄉ</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>？？？招財貓？</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>（要做某個動作）（但有點擔心所以不敢送出ING）</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>喔？</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>你可以試試看（KP口吻</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>&gt; &lt;</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>o.O</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>在拿頭的時候就在想這種事，但沒想到真那麼輕。畢竟是陶瓷吧，伊卡洛斯乾脆改單手抱，接著打開了房門。<br><br>在看見那名男性的那一霎，伊卡洛斯臉上的表情也在瞬間冷卻，他筆直地快步上前，對罪魁禍首燃起的冷冽怒火使他直接伸手扯著那人的頭髮，硬是將那顆頭從書桌上拉起來。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>&gt; &lt;</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>當你走近時，會發現那是一位白髮蒼蒼的中年男子，而在你伸手扯著那人頭髮的下一瞬間，他的整個身體從椅子上摔了下來，幾縷白色的髮絲留在了你的手中。<br><br>低頭一看，他的雙目翻著白眼、嘴角吐著白沫，完全沒有一絲生氣，甚至身體還僵硬地維持坐在椅子上的姿勢。<br><br>發現屍體的你。（SANC 0/1d2）</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>幹媽ㄉ我就知道</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>操</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>草</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>不准死男人！給我醒來！！</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>把他復活揍一頓再把他弄死（...？</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="FA">CCB&lt;=58 SAN (1D100&lt;=58) ＞ 78 ＞ 失敗</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>1d2 (1D2) ＞ 1</dd></dl>
+	<dl class="tc0 nc3"><dt>system</dt><dd>[ 伊卡洛斯·奧爾森 ] SAN : 58 → 57</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>幹SC第一次失敗</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>沒錯，幹，誰准你死了</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>真的有氣到</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>啊我讓韋爾反應一下好了</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>好</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>我確認一下他抱的角度 韋爾看得到前面嗎？</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>原本用扛的，發現很輕應該會改用單手拖著屁股的感覺，可以看到前面但要轉頭</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>(轉ㄉ了嗎)</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>ok懂ㄌ</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>可以合理化摸屁屁了（幹？</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>(摸過去)</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「啊、喂，怎麼了？」聽見身後的動靜，被人扛著的他嘗試轉頭，卻發現自己只轉得了一點角度，他因而問道。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「媽的……！」時間就不多了，這下連最快速的捷徑也被封住了。話說這傢伙明明搞了這齣就不要輕易給我死掉啊，這樣仇找誰算啊！<br><br>伊卡洛斯將無處宣洩的怒火直接宣洩在地上的男性頭上，沒錯、頭上。他狠狠的踹了那顆蒼白的腦袋一腳，接著才將注意力轉回對方原先待的桌上。<br><br>「人死了。」從他的聲音可以聽見幾縷不耐而低沉，伊卡洛斯不再保有原先的從容，也不再廢話，轉身就是去翻找那張桌子是否有任何線索。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>韋爾雷克聽見你的話後沈默了幾秒，雖然什麼話都沒說，但他要是還能活動身體，一定會再加碼一個腳印在屍首上吧。<br><br>當你翻找書桌，你會發現男人原本好像趴在一本書上。<br>書頁的材質是相當厚的皮革紙，而書頁的左側插畫，描繪惡魔在一棵巨大樹木的陰影中吃著人類。旁邊還夾著翻譯好的筆記，內容似乎是這名男人調查關於「插畫中的惡魔」的事情。</dd></dl>
+	<p class="tc1 tab"><span>info</span></p>
+	<dl class="tc1 nc0"><dt>KP 赤Seki</dt><dd>【翻譯筆記】<br>他們討厭火，喜歡陰暗的時間和地點。需要 5 年的時間才能迎來成熟，並只能依靠被放置到乾枯的人類肉體作為食糧來成長。他們成為樹木的一部份，結合精神並共享事物，以及，他們會催眠那些誤入其中的人。</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你從奇怪的書籍中得知了「尼克·提亞克」的存在。（SANC 0/1d2）《克蘇魯神話技能+2%》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="SU">CCB&lt;=57 SAN (1D100&lt;=57) ＞ 40 ＞ 成功</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>穩的</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>男人你的SC會成功失敗ㄉ原因好明顯</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>真的有氣</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>請《母語》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="SU">CCB&lt;=95 &lt;母語【挪威語】&gt; (1D100&lt;=95) ＞ 79 ＞ 成功</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>翻譯完成的筆記在後半段變的非常潦草。雖然沒辦法正確閱讀，但你可以勉強看出一段話。</dd></dl>
+	<p class="tc1 tab"><span>info</span></p>
+	<dl class="tc1 nc0"><dt>KP 赤Seki</dt><dd>【翻譯筆記 追加情報】<br>在森林中主動攻擊對他們而言是禁忌，但如果是由尼克·提亞克先主動攻擊，這禁忌將不受限。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>幹，好難</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「發現什麼了嗎？」一直看不到現狀的韋爾雷克注意到你似乎停下了動作，因此詢問道。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>一巴掌打過去</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「還算是有用的情報吧。」拿起那些筆記將上頭的內容唸給韋爾雷克聽，伊卡洛斯同時快速地調查起房間其他地方，盼望著能得到先前什麼靈魂束縛相關的解除或是返還方法。<br><br>「我猜你的身體也是要被獻給『他們』了吧，不過『他們』只吃乾扁人類，所以估計會有個地方是拿來放乾扁預備軍的。」翻翻找找的同時，他講著自己的想法。<br><br>「然後就是上面提到的『他們』與『尼克·提亞克』，後者是什麼鬼？在釐清了以後說不定可以利用。」</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>得知尼克·提亞克存在的韋爾雷克。（SANC 0/1d2）《克蘇魯神話技能+2%》</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd class="SU">CCB&lt;=52 SAN (1D100&lt;=52) ＞ 45 ＞ 成功</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>好耶，我就知道你一定行！</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>我ㄉ寶貝韋爾（親親親親</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>oO(你才說他紅紅（ㄟ</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>030~♪</dd></dl>
+	<dl class="tc2 nc2"><dt>韋爾雷克・索爾維</dt><dd>😡</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>好紅幹</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>等我ＲＰ一下</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>紅紅</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你快速掃視房間，看起來最可能藏有資訊的只有靠牆的兩排書架，但要把這些龐大的書庫都調查完，恐怕得花上相當長一段時間。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「⋯⋯這次又是什麼奇怪的東西。」聽見又是超脫現實的離奇事件，他感到煩悶地嘆了一口氣。雖然就現在身體的變化而言，書上的情報反而才符合自己的遭遇呢。他靜下心來思考著。<br><br>「那就是所謂的『食人木』吧，看來那個人膽小歸膽小，卻也是滿有用的。」但他與家族可不會就此放過店長。<br><br>「西格瑪的日記有提到庭院的大樹，說不定就是那個東西⋯⋯去一樓看看。」即使身體無法行動，但他的腦子一如既往地運作著，並像平時一樣向你下達指示。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>廁所</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>掰</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>回</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>歡</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>（想想）</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>我小編輯了下</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>確認一下<br>「在森林中主動攻擊對他們而言是禁忌，但如果是由尼克·提亞克先主動攻擊，這禁忌將不受限。」<br>這段話裡面是有兩種存在對不對？「他們」不可以主動攻擊，但「尼克·提亞克」可以？</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>其實他們就是指尼克（？</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>噢🤔</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>韋爾是這麼想的，但洛斯可能覺得有兩種存在</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>（因為我看這段話會覺ㄉ有兩種存在）（幹</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>那你可以這麼認為（？</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>ＯＫ</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>（繼續想想）（好難）</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「『食人木』、『尼克·提亞克』……」似乎還在思考他們之間的關聯性，伊卡洛斯喃喃自語著。直到聽到韋爾雷克的指示，他才「收——到。」地做回覆，只是那聲音仍是不容以往的從容，而是低沉而嚴肅。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>可以直接帶ㄇ</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>ok</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你們回到一樓，在尋找中庭的途中，經過一處十分寬廣的房間，裡頭似乎是製作人偶的工作室。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>可以RP要進去或是直接去中庭</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>Hmmmm<br></dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>幹好向錯過了不過我離開時可以拿剛剛桌上那盞燈嗎（他是火的那種還是單純燈</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>（突然想到）</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>噢，也可啊，他是單純燈</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>可惡，不過不帶白不帶</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>離開前，伊卡洛斯想到了筆記上的內容，便順走了桌上的燈。有個光源總比沒有好。<br><br>「……」在經過工作室時他腳步略微一滯，「我去看看有沒有可以燒起來的東西。」說著，他朝裡面走去。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>韋爾雷克回應你一聲低音作為允諾。<br><br>工作室裡的空間十分寬敞，有各式各樣的工具，以及其他用於作業的東西被雜亂無章地擺放，其中還有正在製作中的等身人偶。大量的人偶一字排開，看上去令人毛骨悚然。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>【可探索區域】大量的人偶、製作台</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>看到人偶時會忍不住留意吧，有沒有可能韋爾雷克的身軀就在這裡呢？畢竟若將人偶做得與人如此相似的話，這裡確實是個很好的藏匿屍體地點。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>音樂好噁</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>BGM名稱好直白</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>謝謝（謝謝？</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>草 真的</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你上前觀察等身大小、做工非常精緻的人偶。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>人偶的臉和頭髮似乎還沒製作完成，在素體的狀態下，光滑的臉部令人毛骨悚然，而奇妙的是，每個人偶都被穿上了白襯衫，雙手雙腳也被繩子束縛著。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>同時，你會注意到人偶附近的地板上畫有黑紅相間的魔法陣。<br>附近堆滿內臟，還散落各種已經腐爛的動物屍體，很明顯是進行過什麼可怕儀式的痕跡。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「靈魂束縛……」看來確實是人偶，而這些人偶說不定都有對應某一個人，或許此刻被囚禁在某個地方。他這麼猜想著。<br><br>韋爾雷克也會在那裡。<br><br>伊卡洛斯簡單地察看了一下束縛著人偶的繩子，想確認是否與先前綑綁著韋爾雷克的款式相同。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>似乎是相同的款式。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>想到對方做了什麼就很不滿，沒辦法肆虐的怒火令他輕輕嘖了一聲舌，才接著轉身察看製作台上是否有可以點火的東西。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你來到作業用的大桌子前，布條和材料被亂七八糟地堆在一起。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>桌上散落許多紙條，似乎是列出所需物品的備忘錄，最上方的紙條寫著還需要兩個深紅色的娃娃眼、以及需要製作紅色頭髮的相關內容。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>請《偵查》</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>我掐鼠你</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>CCB&lt;=60 &lt;偵查&gt; (1D100&lt;=60) ＞ 9 ＞ 特殊</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>他已經死了</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>喔！</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>水啦</dd></dl>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>(復活石板)(靠喲?</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>其中一張紙條內容有別於備忘錄，內容記述著將靈魂封閉在特殊容器中的方式，並通過抽取靈魂來控制或殺死肉體。它詳細地描述這個可怕儀式的步驟和必備物品，光看就覺得噁心。（SANC 0/1）</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>笑死</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="SU">CCB&lt;=57 SAN (1D100&lt;=57) ＞ 41 ＞ 成功</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>另外，你在旁邊找到了一篇文章。</dd></dl>
+	<p class="tc1 tab"><span>info</span></p>
+	<dl class="tc1 nc0"><dt>KP 赤Seki</dt><dd>【關於靈魂束縛】<br>在靈魂被囚禁的狀況下，肉體會逐漸邁向死亡，而靈魂會定居在封印靈魂的特殊容器中。被封印的靈魂只要打開蓋子或是打碎容器，靈魂就會被釋放、回到肉體。<br>沒有靈魂的肉體會暫時處於假死狀態，但無法防止其腐敗或老化。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>幹不會要我親手打壞韋爾雷克吧</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>我他嘛</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>我他媽下不了手</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>你先RP好ㄌ（等等再反應</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>&gt;&lt;</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>(啊啊啊啊)</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>哎呀手滑（幹？</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>靠邀!!!!!</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>哐啷</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>啊！！！我的韋爾！！！</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>三百萬！！！（？？？</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>限定版籃球...沒了...</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>草</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>話說我資訊都有同步更新在畫面上（怕你送到情報頻道所以說一聲</dd></dl>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>好!</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「……『被封印的靈魂只要打開蓋子或是打碎容器，靈魂就會被釋放、回到肉體。』」伊卡洛斯唸出了紙上較令他注意的點，「他說打碎就行了，這樣是不是根本就不用跟那個什麼食人木PK啊？」或許是因為總算有了一個對應的辦法，他終於鬆開緊皺的眉心。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>洛斯好棒！（摸（？？</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>oO()</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「打開或打碎容器⋯⋯不就是要破壞我這具身體嗎。」韋爾雷克的語氣聽來相當不信任紙條的內容。正因為是自己的身體，所以才特別猶疑吧，雖然自己也只剩下頭跟腿可以動了，但萬一失敗了會發生什麼事？他不由得這麼想著。<br><br>「⋯⋯先等等，伊卡洛斯，地上有一扇暗門。藏在桌底下。」</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>若你跟著往桌子底下看去，會發現一扇彈簧門，可能是經常使用的關係，上頭並沒有灰塵。<br>打開看的話會發現通往地下。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「我知道這會有風險。」當然，伊卡洛斯也有想到這一點，他無法承擔那個風險。<br><br>他沒辦法。<br><br>這也是為什麼他沒有馬上這麼做，要是有什麼方式能肯定這麼做靈魂就會回到身體裡的話，他大概會直接改成滿面笑容，哄著韋爾雷克說忍一下哦，然後直接把人家給打碎。這樣辦事比較快嘛。<br><br>順著韋爾雷克的指引，他往桌下看去，接著面不改色的將礙事的桌子踢開，蹲下身去查看。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>確認一下暗門要打開要移桌子ㄇ</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>應該是不用</dd></dl>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>好</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>不過你還扛著一個人 覺得礙事還是可以踢開（幹</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>草你怎麼知道我想幹嘛，好</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>😈</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>離開我家裡!</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>我是洛斯右耳的惡魔</dd></dl>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>^^(捏扁</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>&gt;///&lt;</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>😦</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>跨三小（派</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「哈。賓果——」像是事情發展都順利了起來，那一如既往的笑容終於一點點重返他的面龐，「說不定你跟其他受害人都在這裡呢。」伊卡洛斯並沒有馬上走入地下，而是從懷中掏出了那把折疊刀，直接將其中一句人偶的繩子砍斷，接著以過人的反應速度扶穩、扛起。<br><br>照製作台的擺置來看，眼睛跟頭髮似乎是最後製作的項目，那麼也能理解這些人偶喂什麼會沒有這些東西了。<br><br>難道說是畫龍點睛所以活起來了嗎？對於韋爾雷克能夠動彈一事，他不禁如此想道。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>如果沒有其他事情我就扛著這兩尊下去（兩尊</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>那我轉場寫你走下去喔</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>好</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>眼見你又多扛了一個礙事的東西，他皺了皺眉頭⋯⋯應該說是在心底皺了皺眉頭。感到困惑的同時，卻也深知你一定打定了什麼主意，所以並沒有對你提問，只是暗暗猜測起你的打算。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你順著樓梯走到地下。這下面⋯⋯堆滿了大量的人類骸骨。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>其中還有被撕裂成碎片的木乃伊，這種脫離現實的異樣光景讓人不禁屏住了呼吸。（SANC 0/1）</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="SU">CCB&lt;=57 SAN (1D100&lt;=57) ＞ 28 ＞ 成功</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd class="SU">CCB&lt;=52 SAN (1D100&lt;=52) ＞ 30 ＞ 成功</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>你們真的好穩</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>若往裡頭走，會發現許多被隨意丟棄的破舊衣服和背包，似乎是各種各樣的人的行李被丟棄在這裡了。稍微看看裡面的話，會發現沒有任何能證明個人身分的證件。<br><br>混雜在裡頭的還有韋爾雷克的包包，錢包和隨身攜帶的貴重物都還在裡頭。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>可以《偵查》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="FA">CCB&lt;=60 &lt;偵查&gt; (1D100&lt;=60) ＞ 73 ＞ 失敗</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>&gt;:)</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>幹</dd></dl>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>…</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>誇不得</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>誇不得</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>媽ㄉ</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>我 我來囉．．．</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>（急促呼吸</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>我要...骰囉.....</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd class="FA">CCB&lt;=60 &lt;偵查&gt; (1D100&lt;=60) ＞ 74 ＞ 失敗</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>沒骰過用大成功…？</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>幹</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>你們</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>到底在幹嘛</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>你們不要在這裡貼貼</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>不需要</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>不需要這種貼貼</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>那我讓你用大成功好了</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>好</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc3"><dt>system</dt><dd>[ 伊卡洛斯·奧爾森 ] 大成功 : 1 → 0</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>（幸好有大成功過）</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>伊卡洛斯，你在垃圾堆中發現一個非常大的背包，看起來是在森林中進行砍伐作業的工作人員會有的相關裝備，其中包含了斧頭和炸彈。</dd></dl>
+	<p class="tc1 tab"><span>info</span></p>
+	<dl class="tc1 nc0"><dt>KP 赤Seki</dt><dd>【垃圾堆】<br>【斧頭】技能初始值20，攻擊力：1d6+1+db<br>【炸彈】數量：1個，攻擊力：4d10</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc4"><dt></dt><dd>幹，好用</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>讚的</dd></dl>
+	<dl class="tc2 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>好康ㄉ</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>好玩的</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「該死……這不是都死了嗎，我要怎麼試。」直接把手上另一具人偶給摔了。或許是怕會不小心摔錯吧，抱著韋爾雷克的那隻手還微微收緊了一下。<br><br>沿路上他認出了韋爾雷克的包包，順手撿了起來，同時注意到旁邊的背包……裡面的內容物不由得吹了聲口哨。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「找到好東西，你看。」秀給韋爾雷克看，「算是不用擔心那棵樹了。」</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>看見大量的人類骸骨，他突然慶幸自己似乎失去了嗅覺，還能動的雙眼東張西望著，試圖尋找有用的線索。<br><br>視線一角很快就注意到自己的包包，緊接著便瞥見你無情地將人偶摔落在地。光滑的陶瓷瞬間變成一堆碎片，他竟有一瞬間產生了自己就是那堆瓷器的錯覺。但這股不安很快被你緊抓著的手給趕跑了。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「恩，首先砍成幾枝木條，然後再把它做成木炭吧。」要不是製偶師已經死了，不然斧頭與炸彈就會用到那個人身上了吧。現在也只能找另一個始作俑者替補了。</dd></dl>
+	<p class="tc2 tab"><span>other</span></p>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>我覺得先停在這裡好了 明天再繼續</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>可以RP要出去之類的</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>幹，一定要ｂｏｓｓ戰ㄌ</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>可怕</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>o.O</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>蛤這裡沒ㄌㄇ，沒有韋爾的肉</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>？？？</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>幹你以為這裡大賣場膩</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>啊（在樹那邊嗎）（還沒乾扁掉你吃屁！！）</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>靠夭啊</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>韋爾的肉聽起來真的超牙敗</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>他的！扒低啦！！（？？</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>寶貝不要害怕（啾啾）</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>明天一樣兩點嗎</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>度</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>好（多看幾眼是設上午</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>幹不是</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>我是說下午</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>O.o</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>下午，下午ㄌ，下午真的</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>晚安</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>晚ㄤ</dd></dl>
+	<dl class="tc2 nc4"><dt></dt><dd>道</dd></dl>
+	<dl class="tc2 nc0"><dt>KP 赤Seki</dt><dd>你RPㄅ</dd></dl>
+	<p class="tc0 tab"><span>main</span></p>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「哈，這木炭用了感覺會招來霉運呢。」伊卡洛斯嗤笑著回應道，背上這個作炭一應齊全的大背包，重新環視這個空間。<br><br>「原本以為還沒乾掉的肉體會在這邊，看來是直接放在樹下了嗎。」他喃喃幾句後才準備離開，去當個臨時筏木工。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你扛著韋爾雷克陶瓷般的身體，以及報復⋯⋯生產木炭用的工具離開地下室，並順著廊道來到中庭。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>宅邸中庭的中央種個一棵十分高大的樹。<br>樹的周圍是一片荒蕪的沙地，就像是吸取了周圍的營養成分而成長的青翠繁茂的樣子，看起來很令人毛骨悚然吧。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>抬頭看去，你會發現粗壯的樹枝上掛著大量物品，隨著風輕輕擺動著使樹枝發出了嘎吱嘎吱的搖晃聲⋯⋯沒錯，那並不是什麼東西，而是人類。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>數十個人的腰間被掛上繩索、綁在粗大的樹枝上，大多數的身體都已經乾枯而木乃伊化了。目睹這個景象的你。（SAN 1/1d5）</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>CCB&lt;=57 SAN (1D100&lt;=57) ＞ 8 ＞ 特殊</dd></dl>
+	<dl class="tc0 nc3"><dt>system</dt><dd>[ 伊卡洛斯·奧爾森 ] SAN : 57 → 56</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>可以《偵查》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="FA">CCB&lt;=60 &lt;偵查&gt; (1D100&lt;=60) ＞ 91 ＞ 失敗</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你若試著找尋，可以順利地在懸掛的人類中找到韋爾雷克的身體，和周圍木乃伊化的人類相比，韋爾雷克的身體看起來非常健康。如果把繩子剪斷或是搬來梯子的話，可以很輕易地將身體從樹上取下。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>雖然畫面確實有點那個啥，不過本身工作就不太正常的伊卡洛斯可能早見多了，有時說不定還是他自己幹的。論人數倒沒那麼多就是了，也不會乾扁成這副模樣。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>豪不在意而略顯礙事地經過一個個木乃伊，他直至找到韋爾雷克的身體後才重新勾起了嘴角，卻隨即又蒙上了一層陰影，殘留的笑意間湧起的是滿滿殺意。<br><br>「啊——如果不是現在這個情況說不定是挺新鮮的一個畫面呢。」還是不要命地嘴賤了一下，腦海裡卻開始盤算怎麼樣才能讓一個已死亡的人不得好死。邊思考描繪著地獄繪圖，他邊找來了梯子準備把韋爾雷克的身體給放下來。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>在你準備爬上梯子前，將肩膀上那張具有相似面孔的身體放在了地上。而此時你會發現，他的雙腿已經無法動彈，失去光芒的雙眼連眨眼都不眨，怎麼看都像是人偶，只剩嘴巴能動。<br><br>（SANC 1d2/1d5）《韋爾雷克 DEX歸0》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>CCB&lt;=56 SAN (1D100&lt;=56) ＞ 11 ＞ 特殊</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>1d2 (1D2) ＞ 2</dd></dl>
+	<dl class="tc0 nc3"><dt>system</dt><dd>[ 伊卡洛斯·奧爾森 ] SAN : 56 → 54</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「⋯⋯從這個角度看還真不舒服。」躺在地上的韋爾雷克正對著龐大的木乃伊群，面無表情地這麼說道。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd class="SU">CCB&lt;=52 SAN (1D100&lt;=52) ＞ 17 ＞ 成功</dd></dl>
+	<dl class="tc0 nc3"><dt>system</dt><dd>[ 韋爾雷克・索爾維 ] SAN : 52 → 51</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「稍微忍忍。」這個角度韋爾雷克也沒辦法看清伊卡洛斯的表情吧，他的聲音沒什麼起伏，但一隻大掌卻蓋在對方頭上搓揉了一下，才接著爬上梯子。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>湊近一看，韋爾雷克穿著他最後所穿著的衣服。你動作迅速地砍斷他身上的繩子，將人與樹木分離。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>身體非常冰冷、臉色也非常慘白，但是稍微還有點呼吸，心臟也還在跳動。不管是呼喚還是做點什麼都沒有任何反應，就像是靈魂被抽出般的狀態吧。<br><br>在這種狀態下看到自己身體的韋爾雷克。（SANC 1/1d2）</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>CCB&lt;=51 SAN (1D100&lt;=51) ＞ 99 ＞ 致命性失敗</dd></dl>
+	<dl class="tc0 nc3"><dt>system</dt><dd>[ 韋爾雷克・索爾維 ] SAN : 51 → 49</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「⋯⋯我、還活著吧？」看到自己蒼白的面孔，不僅感受不到心跳，現在的身體又動彈不得，他的嗓音強忍著不安向你問道。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「當然，心臟還活蹦亂跳的呢。」將一人一偶靠在一塊，伊卡洛斯也跟著單膝跪在前面。他不可能錯過那拼命潛藏著不安的聲音，因此再次勾起笑容回應，然而自身對於下一步卻又充滿了迷惘。<br><br>沒有任何確切的證據可以證明在他打碎人偶後，韋爾雷克的靈魂可以完好地回到自己的肉體之中，他剛剛想先用其他人偶試試看的計劃也失敗了，誰會知道這些人全變木乃伊，至少留一個給他啊！<br><br>但再這樣拖延下去也不是辦法，因為同樣的也沒人能夠保證在對方完全無法動彈後，靈魂是否會仍被束縛在人偶內……哈，這樣看下來不是只有一條路能走了嗎。<br><br>「那就準備回家囉？下次可要守好你的靈魂別再亂跑了。小毛頭。」伊卡洛斯伸手去握住韋爾雷克以同陶瓷無法動彈的手，口中吐出的言詞聽上去就像是帶小孩出遊歸家一樣輕鬆，這或許是希望多少給韋爾雷克一點安心感，又或者是給自己安心感吧。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>即使想握住那同樣充滿焦急的掌心，但冰冷的人偶無法做出任何回應，甚至連轉動眼球都做不到了，他只能藉由微弱的燈光，努力地確認伊卡洛斯的表情。<br><br>「⋯⋯啊啊，還記得我的計畫吧？我還得帶我親愛的兄弟去醫院看看腦子呢。」他直直地看著你的雙眸，還能動的嘴巴勉強勾起嘴角，即使變化微弱，但不難猜出他試圖擺出平時調侃你的那張笑容。細微的表情僅僅只是一眨眼便消失無蹤，使他瞬間恢復成沒有溫度的人偶。<br><br>緊接著，他的雙唇再度輕啟。<br><br>「動手吧，伊卡洛斯。這是我的指示。」<br><br>他的語氣聽來已經了無不安，而是如冬天爐火一般沈穩。這樣至少責任會在自己身上，韋爾雷克這麼想著。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「聽起來是個鳥計劃。」看到韋爾雷克試圖勾起的那抹笑，伊卡洛斯揚起眉毛，順著以貼近平時的態度回應道。然而在那張笑容消失的同時，他的心臟仍像是被緊緊攥住似的，跳動漏了好幾拍。<br><br>直至韋爾雷克再次開口，伊卡洛斯才稍微緩過呼吸，然而身上的重壓卻沒有因此消失，「囂張的小鬼頭。」他嘗試著用一如既往地笑聲來回嘴，卻意外發現自己的嗓音因在恐懼中逞強而添上幾分嘶啞。<br><br>伊卡洛斯當然有意會到對方的打算。但即便周遭的人不會怪罪於他，也只會讓他更加苛責自己罷了。他沒有辦法守護他的至寶，那麼不僅是摧毀了自己立下的誓言，更沒有臉在將雙子託付給自己的亨里克面前活下去……在最後，或許會為了復仇而直接燒了這片森林吧。<br><br>這所有一切都會被火焰所吞噬、自己亦然。<br><br>……葬身於火焰之中啊，對他來說或許是最適合的末路了也說不定。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>想到這裡，他不由得自嘲地輕笑幾聲，同時也總算是作好準備下手。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你想到，或許不要看見對方的臉會比較好下手吧。對身為當事人的韋爾雷克而言，衝擊或許也會隨之減弱。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「那就，稍微忍忍、啦。」或許也是顧慮到韋爾雷克的感受吧，而他也恐怕在看著對方的情況下無法下手——伊卡洛斯一把將人抱進了懷中。他感受著擁抱瓷器的確實感，同時也沒辦法看清韋爾雷克的表情，甚至是整個人的輪廓。<br><br>對，在他懷裡的僅是一個瓷器。<br><br>這麼想著，他便能夠俐落地掏出懷中的手槍，以槍托作為鈍器，重重地往對方的背部敲下——</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>「嘎喀」一聲，剛才還正說著話的韋爾雷克就這樣被粉碎了。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>韋爾雷克被破壞了，雖然現在的他是人偶，但你仍然破壞了做工非常精巧、看起來栩栩如生的韋爾雷克。（SANC 0/1d3）</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="SU">CCB&lt;=54 SAN (1D100&lt;=54) ＞ 23 ＞ 成功</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>裊裊升起的青白色光芒回到了韋爾雷克的身體，他的身體被光壟罩著。過沒多久，韋爾雷克醒了過來。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「⋯⋯」</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>韋爾雷克被破壞，經歷瀕死體驗。（SANC 1/1d4+1)</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd class="FA">CCB&lt;=49 SAN (1D100&lt;=49) ＞ 78 ＞ 失敗</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>1d4+1 (1D4+1) ＞ 3[3]+1 ＞ 4</dd></dl>
+	<dl class="tc0 nc3"><dt>system</dt><dd>[ 韋爾雷克・索爾維 ] SAN : 49 → 45</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>瓷器碎裂的聲音讓伊卡洛斯有些緊張，但在最緊要的關頭，他反而更是信任一切可以恢復原樣，或許是強烈的冀望所導致的催眠心理吧。<br><br>在看到有奇怪的東西鑽出來跑到韋爾雷克的肉體時他急切地湊上前，低下頭屏息確認著對方的狀態。<br><br>終於、讓他等到了那眼簾微微一顫，接著緩緩睜開的畫面。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「……早安，貪睡蟲。」他放鬆地笑了，只留緊張的冷汗仍掛在額間。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>經歷頻死體驗的他，心跳飛快地碰碰作響，呼吸也在一瞬間梗住，直到睜開雙眸才好不容易喘過氣，感受到自己真真切切地作為人類活著。當熟悉的臉龐映入眼簾，他明顯受驚的情緒因此放緩，也注意到你尚未全然平復的急促。<br><br>「⋯⋯啊啊，還真是做了一場惡夢。」胸膛因為呼吸而隨之起伏，他嘗試抬起手，發現肢體總算如願以償地動作起來，並覆在了你留下汗珠的頰上。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「看看你，因為一個人偶壞了就緊張成這樣。要不再買一個玩偶陪陪你吧？」嘴上與臉上都掛著調侃時的模樣，但他漸漸恢復溫度的指腹擦拭掉水珠，動作像是要把你僅存的緊張趕跑似地輕柔，將體溫殘留在了冰冷的膚肉上，使其跟著自己一起變得溫暖。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「……至少比剛才的鳥計劃好多了。」感受著臉上傳遞而來的溫暖，伊卡洛斯又一次確實眼前的人已經回歸正常之軀，不禁輕笑出聲，回耍點嘴皮子。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「不過我是很念舊的類型耶，不是同一尊可能不行——？」稍微退開了些，他注意到方才被自己扔一旁的人偶似乎又碎得更多了不過——那顆頭顱又一次鬆脫而烙下，或許也是因此才逃過一劫。<br><br>伊卡洛斯伸出手，將那顆精緻的瓷器頭顱給撈了過來，接著裝作很珍惜一樣貼在自己的臉側，「還是我把這個當伴手禮帶回家好了？」</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>他撐起身子，看到你拿來那顆未損壞完全的頭顱，臉頰與跟自己一樣的面孔緊緊相貼，形成相當詭異的畫面，才剛放鬆下來的韋爾雷克幾乎是瞬間又豎起雞皮疙瘩，眉頭也瞬間蹙緊。<br><br>用膝蓋想也知道，這個人一定又在故意惹火自己。但萬一哪天回家看到自己的等身大娃娃怎麼辦？於是他迅速伸手，無情地抓住冒牌貨，一個使力便將它砸到樹幹上，瞬間化為碎片。<br><br>此刻的心情與方才看見人偶碎掉時完全不同，豁然開朗的舒暢感湧上心頭⋯⋯但總感覺還差了點什麼。「要是讓我再看見一次那東西，下一個就是你。快把樹燒了走了。」</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「哇、啊——…」雖然伊卡洛斯早有預想韋爾雷克會發飆，但倒是沒想到對方竟可這般狠下心，將那個跟著自己將近一整天的頭顱徹底粉碎，「真是過分，那好歹也算是你的頭吧？」雖然他也無所謂就是了。<br><br>「啊，說到燒樹，我還是有點在意不久前那張紙條上的內容呢。『在森林中主動攻擊對他們而言是禁忌』、的。」是不是得幹些什麼誘使他們主動攻擊？</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「你再提到一次那個人偶，我就把你做成花瓶。」聽起來百分之兩百是玩笑話。畢竟他可不想每次回家都讓伊卡洛斯造型的花瓶迎接他。而他原先失去血色的身體，在經歷一陣逞兇鬥狠的此刻，也已經恢復成原樣了。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>語畢的他緩緩站起身子，拍了拍身上沾染的塵土，一邊整理起凌亂的衣裳與頭髮，一邊思考著你的話語，隨後才回應道，「但我剛剛把那東西砸到樹上，這棵樹也沒動起來把你吃了⋯⋯或許那些混帳不是這棵樹，而是躲在森林裡的生物吧。」</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「啊——圖畫上的那些東西？」像是想起了什麼，伊卡洛斯發出了理解的聲音。如果那東西的弱點正如紙上寫的那般，那燒樹確實會是個好方法。<br><br>邊思考著，他邊將目光移到中央那棵樹上，思考著是否有炸彈以外的方式可以點燃這一切。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>整理好儀容的他沒多說什麼，只是跨步走近你，接著伸手打開掛在你身上的、自己的包包。一陣翻找之後，他拿出一個金屬製的小盒子，並擅自放到了你手上。<br><br>「這個距離用炸彈會受傷的吧，用這個。」</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>如果你看向小盒子，或許能認出這是很久之前曾經看過的打火機，造型樸素卻充滿質感，摸得出來是高級貨。鮮少抽菸的韋爾雷克只在應酬時抽菸，幾乎不曾看他主動用過，讓它看起來近乎是全新的。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「嗯？哦、真懷念——這不是我送你的那個嗎？」接過了韋爾雷克遞上前的打火機，伊卡洛斯將其捏在指尖端詳著。他還記得這是在韋爾雷克開始抽菸不久的那個生日送給對方的，嘴上說是想看那趾高氣昂的臉嗆個一口菸，但實際上也考量到在社交場合拿這個出來才不會丟了面子。<br><br>「拿來燒樹不心疼？」隱約帶著點「這我送你的耶你怎麼捨得這樣子用他」的半玩笑性質譴責，但他還是試著在手中嘗試點燃，測試其功能性。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「打火機不就是拿來燒東西的嗎，少廢話。」覺得用法合情合理，他不耐煩地雙手環胸回應。情緒勒索攻擊似乎對這個男人一點用都沒有。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>當你嘗試點燃火焰時，會發現這雖然已經是很久之前的禮物了，性能還是完好無缺。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「是——是——」鬧得差不多了，也差不多該來做正事了。<br><br>朝著樹幹的方向邁出步伐，伊卡洛斯像是玩硬幣一樣靈活地將打火機把玩在手中，接著固定、掀蓋、調整火力的強度。當按鈕帶動滾輪轉動時零星火花也隨之閃現，帶起一團赤焰。<br><br>「好啦，是時候還債了。王八蛋們。」隨著伊卡洛斯將打火機對向目標的動作，火光留下了長長軌跡，蓄勢待發將整株巨樹吞噬。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你將火源湊近樹皮，紅色的火苗迅速攀附其上竄燒，連同上頭乾扁的屍首都一併燃起，龐大的樹木不用多久便成為漆黑夜晚之中最明亮的光源，焦炭的味道竄入你們的口鼻。<br><br>此時，莫名的怒吼傳入你們的腦海，令你們的頭感到一陣刺痛。當你們試圖尋找聲音的來源時，鳴叫已經消失不見，一股奇怪的違和感纏繞在你們周圍。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你們有種十分不好的預感，必須趕快離開這座山才行。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「要發火了呢。」早已料想到這件事，伊卡洛斯雖然仍帶著不疾不徐的口氣，手腳略十分俐落地準備好，不僅將包轉到了最方便拿取內容物的位置，在把斧頭塞給韋爾雷克後也將手槍上膛，並準備好隨時使用打火機。<br><br>「不過我也不確定能撐多久呢，總之在大亂別人家裡之後，就是快跑囉。」</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「這拿著太礙事了，等等。」他把顯然不拿手的斧頭扔到地上，並再次從包裡翻找出自己的習慣用槍，確認子彈跟消音器沒有不翼而飛後握在手裡，準備朝原路下山。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>當你們踏上返家的路時，一陣強風使你們不由自主地閉上雙眼。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>再次睜開眼睛，發現眼前的森林似乎產生了變化，你們的周圍被樹木團團包圍，通向山下的小路也消失了。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>喀擦一聲、好像有什麼東西正在移動，朝聲源看去，那東西從樹叢中、緩緩現身在你們面前。那是約兩公尺高的、瘦骨嶙峋的身軀，腦袋與尖牙又長又尖，在漆黑中發光的紅色瞳孔直盯盯地看著你們。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>巨大的勾爪在黑暗中反射著光芒，這和熊的形象相差過遠，完全是異於常人的怪物。十個、二十個⋯⋯從樹叢中漸漸靠近你們。<br>你們看見集體出現的尼克·提亞克。（sanc1 /1d10）</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="FA">CCB&lt;=54 SAN (1D100&lt;=54) ＞ 91 ＞ 失敗</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>1d10 (1D10) ＞ 7</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>請《靈感》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="SU">CCB&lt;=65 &lt;靈感IDEA&gt; (1D100&lt;=65) ＞ 52 ＞ 成功</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>請《2d10》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>2d10 (2D10) ＞ 17[7,10] ＞ 17</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>伊卡洛斯進入臨時瘋狂，幻覺／聽或妄想症，期間需專注的技能-20%，持續10回合。</dd></dl>
+	<dl class="tc0 nc3"><dt>system</dt><dd>[ 伊卡洛斯·奧爾森 ] SAN : 54 → 47</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd class="FA">CCB&lt;=45 SAN (1D100&lt;=45) ＞ 86 ＞ 失敗</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>1d10 １１１１１１１１１１ (1D10) ＞ 10</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>．．．．</dd></dl>
+	<dl class="tc0 nc4"><dt></dt><dd>…</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd class="SU">CCB&lt;=80 &lt;靈感IDEA&gt; (1D100&lt;=80) ＞ 60 ＞ 成功</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>2d10 (2D10) ＞ 13[7,6] ＞ 13</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>韋爾雷克進入長期臨時瘋狂6小時，精神性的失明、失聰或某個肢體無法作用，可自行選擇部位，有可能因此脫隊，請慎選。</dd></dl>
+	<dl class="tc0 nc3"><dt>system</dt><dd>[ 韋爾雷克・索爾維 ] SAN : 45 → 35</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>尼克·提亞克一步步將你們逼向絕境，你們可以選擇逃跑、或是戰鬥中渡過難關。如果要完全逃出森林，合計必須成功進行兩次《逃跑判定》，以《DEX*5》尋找突破點，逃離山上。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「哈……媽的……也他媽太多隻了……」著實是低估了敵方的樹木，伊卡洛斯彷彿能看到過去最驚險的一次任務時被包圍的情景。只是當時都僅是未配槍的人，他甚至有兩名以上的同伴。<br><br>然而這次的數量有二十……不，三十、四十……五十。環繞在他們周邊的數量或許沒有再增加了，在伊卡洛斯眼中那些王八蛋卻是更密集的出現、將他們團團包圍。他不由得後退了一步，並伸出手嘗試把韋爾雷克給護在身後。<br><br>「這樣一顆炸彈哪夠用，他就不能準備多一點嗎。」最終他忍不住吐槽道。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>韋爾雷克看著眼前眾多的「食人木」，不自覺冒出冷汗。應該要朝這些怪物開槍才對，但自己的一隻手此時就像是變回了人偶，一動也不動的，毫無用處。而其視野隨即納入擋在身前的你之上。<br><br>必須逃走才行。這大概是韋爾雷克生平第一次想要逃跑吧，他的雙眼很快從那詭異的樣貌移開，試圖從中尋找逃下山的路徑。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>進入與尼克·提亞克的戰鬥回合。伊卡洛斯請行動。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>「啊——總之燒得徹底一點吧。」他沉下的嗓音中透出薄薄難以壓抑的恐懼，但腦袋仍然十分清晰，能開出一線生機的就是只剩手中的這顆炸彈了。<br><br>打火機的火光再現，這次點燃的是包裡的炸彈，他沒有一絲猶豫地將其掏出，並往尼克·提亞克數量最為眾多的方向扔去。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>請《投擲》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="FA">CCB&lt;=25 &lt;投擲&gt;拜託拜託拜託我真的很需要這個成功拜託你一定要成功可以的吧你一定可以的吧你一定要給我可以哦 (1D100&lt;=25) ＞ 95 ＞ 失敗</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你將承載著滿滿夢想的炸彈投向那些怪物。但似乎因為周遭的光源實在太過微弱，你瞄準的並不是他們數量最為眾多的方向，炸彈偏離了尼克·提亞克的中心點。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>《攻擊傷害 2d10》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>2d10 多一點多一點多一點多一點多一點多一點多一點多一點多一點 (2D10) ＞ 11[8,3] ＞ 11</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>炸彈迸發出的火勢迅速吞噬其中幾隻怪物，你能聽見火海中的樹木發出慘痛的悲鳴，但其他隻避開了火勢，更加逼近你們。</dd></dl>
+	<dl class="tc0 nc6"><dt>尼克·提亞克（群體姿態）</dt><dd class="FA">CCB&lt;=35 &lt;催眠&gt; (1D100&lt;=35) ＞ 45 ＞ 失敗</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>爆炸的聲音算是稍微喚回了他些許理智，他藉由火勢的光源，趁機從樹木被打亂的陣型中探查路徑。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd class="SU">CCB&lt;=10*5 &lt;DEX*5&gt; (1D100&lt;=50) ＞ 46 ＞ 成功</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>「伊卡洛斯，這裡！」他用還能動的一隻手緊緊握住你的掌心，扯著你跑向樹木之間的縫隙。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>伊卡洛斯的回合。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>手心被拉扯，伊卡洛斯確認了一下韋爾雷克的狀況，同時留意周遭的路況。說來神奇，明明自己眼中前方盡是一片死路，對方卻總能找道路走，這讓伊卡洛斯有些悶躁的心情帶來一道曙光。<br><br>奇妙的自豪感混雜著各種難以言說的情緒，如果現在不是緊要關頭的話，他可能會伸手去揉亂那可靠的紅色頭髮也說不定。<br><br>「交給你了，我來掩護。」正因為是韋爾雷克，他才可以輕易將生命託付給對方，並且嘗試以自身最為擅長的事情來剷除前方可能會阻擋到他們的一切敵人。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="SU">CCB&lt;=75 &lt;手槍&gt; (1D100&lt;=75) ＞ 28 ＞ 成功</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd></dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>CCB&lt;=75 &lt;手槍&gt; (1D100&lt;=75) ＞ 4 ＞ 決定性的成功/特殊</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd class="SU">CCB&lt;=75 &lt;手槍&gt; (1D100&lt;=75) ＞ 58 ＞ 成功</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>請《2d10+(1d10*2)》</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>2d10+(1d10*2) 加油啊老兄 (2D10+(1D10*2)) ＞ 10[7,3]+(4[4]*2) ＞ 18</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>你精準地破壞了尼克·提亞克枯枝般的身軀，他們隨即發出悲鳴，而後方燃燒的火勢也迅速蔓延過來，吞噬掉他們與森林。<br><br>你們會趁機趕緊跑離原處的吧。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>森林在你們眼前燃起熊熊大火，猛烈燃燒的火焰包圍了森林和遠處的房屋。<br><br>當你們下山的時候，會看到消防隊、救護車和警察在岔路口上山，而馬爾欽與其親近的警官也在這之中。消防隊隨後迅速展開滅火行動，森林火災很快被撲滅了，森林的一部分被燒的乾乾淨淨，似乎順帶也燒到了宅邸。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>那間房子就這樣崩塌了，你們所看見的一切都因火焰而燃燒殆盡。但是住在森林里的尼克·提亞克被你們打倒了，在不為人知的情況下森林恢復了和平。<br><br>在幾乎聽不到山上發生事故的新聞的時候，你們會注意到這一點吧。</dd></dl>
+	<dl class="tc0 nc1"><dt>伊卡洛斯·奧爾森</dt><dd>在剛下山、確認脫離險境後，伊卡洛斯應該會照他先前所想去亂揉一通韋爾雷克的頭髮吧。在森林縱了大火、同時也確實將他的珍寶給帶回身邊，心中有顆無形的大石頭也總算放下，讓他不禁暢快地仰天大笑。<br><br>不過事情也並未完全結束，在這之後他也會著手進行下一個復仇計劃吧。什麼企業的董事長那種骯髒大叔，要找到好這種口味地或許有些困難，但他也說了，他認識不少人。<br><br>至於那間古董店的店長或許會被他納進一個情報提供者的定位上吧。雖然膽小，但這一行若做得好，能夠認識的人就越有頭有勢。意外是個可用的人才。</dd></dl>
+	<dl class="tc0 nc2"><dt>韋爾雷克・索爾維</dt><dd>而被你揉亂髮絲的韋爾雷克，見到你如釋重負的模樣，也會在瞪視你一眼之後偷偷地勾起嘴角吧。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>這個區域發生的事情，很快就會被全家族所得知，這之後不論是你們又或是馬爾欽，都有得忙了。</dd></dl>
+	<dl class="tc0 nc0"><dt>KP 赤Seki</dt><dd>《啊、是被丟掉的KPC。好可憐⋯》THE END<br>劇本通關：SAN 回復 1d8<br>成功討伐尼克·提亞克：SAN 回復 1d3<br>燒毀庭院的大樹：SAN 回復 1d3<br>使用承載希望的炸彈攻擊尼克·提亞克：SAN 回復 1d3</dd></dl>
+
+</section>
+</main>
+<footer><a href="https://box.tetronomo.com/ccfc/" target="_blank">CCFOLIAログコンバータ Ver1.25</a></footer>
+<script type="text/javascript">
+const tab = [];
+const name = [];
+const trigger = document.querySelectorAll(".select_t");
+trigger.forEach(function(target) {
+	target.addEventListener('change', function() {
+		const classname = target.id;
+		const id = classname.split("tc");
+		tab[id[1]] = target.checked ? '' : 'none';
+		const tid = tab[id[1]];
+		const arr = document.querySelectorAll("." + classname);
+		arr.forEach(function(value) {
+			const string = value.className;
+			let temp = "";
+			let nid = "";
+			if(string.match('nc')) {
+				temp = string.split("nc");
+				nid = temp[1].substring(0,1);
+			}
+			if(tid == 'none') {
+				value.style.display = 'none';
+			} else {
+				if(name[nid] == 'none') {
+					value.style.display = 'none';
+				} else {
+					value.style.display = '';
+				}
+			}
+		});
+	});
+});
+const triggern = document.querySelectorAll(".select_n");
+triggern.forEach(function(target) {
+	target.addEventListener('change', function() {
+		const classname = target.id;
+		const id = classname.split("nc");
+		name[id[1]] = target.checked ? '' : 'none';
+		const nid = name[id[1]];
+		const arr = document.querySelectorAll("." + classname);
+		arr.forEach(function(value) {
+			const string = value.className;
+			const temp = string.split("tc");
+			const tid = temp[1].substring(0,1);
+			if(tab[tid] == 'none') {
+				value.style.display = 'none';
+			} else {
+				if(nid == 'none') {
+					value.style.display = 'none';
+				} else {
+					value.style.display = '';
+				}
+			}
+		});
+	});
+});
+</script>
+</body>
+</html>
